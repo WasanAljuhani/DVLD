@@ -50,7 +50,8 @@ Each layer only depends on the one below it: `DVLD` → `DVLD_Buisness` → `DVL
    ```bash
    git clone https://github.com/WasanAljuhani/DVLD.git
    ```
-2. Create a SQL Server database named `DVLD` and create the tables the project expects.
+2. Open `DVLD_Database.sql` (located in the repository root) in SQL Server Management Studio (SSMS) and execute it to create the database schema and seed the `Countries` lookup table (you may need to create an empty `DVLD` database first or adjust the `.mdf`/`.ldf` file paths in the script depending on your SQL Server setup).
+
    
 3. Check the connection string in `DVLD_DataAccess/clsDataAccessSettings.cs`:
    ```csharp
