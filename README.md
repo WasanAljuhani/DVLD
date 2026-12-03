@@ -51,7 +51,7 @@ Each layer only depends on the one below it: `DVLD` → `DVLD_Buisness` → `DVL
    git clone https://github.com/WasanAljuhani/DVLD.git
    ```
 2. Create a SQL Server database named `DVLD` and create the tables the project expects.
-   *(Add your database creation script here if you decide to include one.)*
+   
 3. Check the connection string in `DVLD_DataAccess/clsDataAccessSettings.cs`:
    ```csharp
    Server=.;Database=DVLD;Integrated Security=True
