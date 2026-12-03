@@ -2,7 +2,7 @@
 
 A Windows desktop application for managing a driving and vehicle license department: people, users, driving license applications, tests, license issuing, renewals, replacements, detentions, and international licenses.
 
-Built as a learning project following Dr. Mohammed Abu-Hadhoud's C# course (ProgrammingAdvices, Course 19), then extended with my own improvements (see below).
+Built as a learning project following Dr. Mohammed Abu-Hadhoud's course (ProgrammingAdvices, Course 19), then extended with my own improvements (see below).
 
 ## Tech Stack
 
