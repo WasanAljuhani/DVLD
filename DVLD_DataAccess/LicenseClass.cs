@@ -35,7 +35,6 @@ namespace DVLD_DataAccess
 
                     if (reader.Read())
                     {
-                        // The record was found
                         isFound = true;
 
                         ClassName= (string)reader["ClassName"];
@@ -44,21 +43,17 @@ namespace DVLD_DataAccess
                         DefaultValidityLength = (byte) reader["DefaultValidityLength"];
                         ClassFees = Convert.ToSingle(reader["ClassFees"]);
 
-                }
-                    else
-                    {
-                        // The record was not found
-                        isFound = false;
                     }
-
+                    else
+                        isFound = false;
+                        
                     reader.Close();
 
 
                 }
                 catch (Exception ex)
-        {
-            DVLD_DataAccess.clsEventLogger.LogError(ex);
-                    //Console.WriteLine("Error: " + ex.Message);
+                {
+                    DVLD_DataAccess.clsEventLogger.LogError(ex);
                     isFound = false;
                 }
                 finally
@@ -91,7 +86,6 @@ namespace DVLD_DataAccess
 
                 if (reader.Read())
                 {
-                    // The record was found
                     isFound = true;
                     LicenseClassID = (int)reader["LicenseClassID"];
                     ClassDescription = (string)reader["ClassDescription"];
@@ -101,19 +95,15 @@ namespace DVLD_DataAccess
 
                 }
                 else
-                {
-                    // The record was not found
                     isFound = false;
-                }
 
                 reader.Close();
 
 
             }
             catch (Exception ex)
-        {
-            DVLD_DataAccess.clsEventLogger.LogError(ex);
-                //Console.WriteLine("Error: " + ex.Message);
+            {
+                DVLD_DataAccess.clsEventLogger.LogError(ex);
                 isFound = false;
             }
             finally
@@ -143,10 +133,7 @@ namespace DVLD_DataAccess
                     SqlDataReader reader = command.ExecuteReader();
 
                     if (reader.HasRows)
-
-                    {
                         dt.Load(reader);
-                    }
 
                     reader.Close();
 
@@ -154,9 +141,8 @@ namespace DVLD_DataAccess
                 }
 
                 catch (Exception ex)
-        {
-            DVLD_DataAccess.clsEventLogger.LogError(ex);
-                    // Console.WriteLine("Error: " + ex.Message);
+                {
+                    DVLD_DataAccess.clsEventLogger.LogError(ex);
                 }
                 finally
                 {
@@ -175,14 +161,9 @@ namespace DVLD_DataAccess
             SqlConnection connection = new SqlConnection(clsDataAccessSettings.ConnectionString);
 
             string query = @"Insert Into LicenseClasses 
-           (
-            ClassName,ClassDescription,MinimumAllowedAge, 
-            DefaultValidityLength,ClassFees)
-                            Values ( 
-            @ClassName,@ClassDescription,@MinimumAllowedAge, 
-            @DefaultValidityLength,@ClassFees)
-                            where LicenseClassID = @LicenseClassID;
-                            SELECT SCOPE_IDENTITY();";
+            (ClassName,ClassDescription,MinimumAllowedAge, DefaultValidityLength,ClassFees)
+            Values ( @ClassName,@ClassDescription,@MinimumAllowedAge, @DefaultValidityLength,@ClassFees)
+            where LicenseClassID = @LicenseClassID;  SELECT SCOPE_IDENTITY();";
             
           
 
@@ -203,16 +184,13 @@ namespace DVLD_DataAccess
                 object result = command.ExecuteScalar();
 
                 if (result != null && int.TryParse(result.ToString(), out int insertedID))
-                {
                     LicenseClassID = insertedID;
-                }
+
             }
 
             catch (Exception ex)
-        {
+            {
             DVLD_DataAccess.clsEventLogger.LogError(ex);
-                //Console.WriteLine("Error: " + ex.Message);
-
             }
 
             finally
@@ -258,9 +236,8 @@ namespace DVLD_DataAccess
 
             }
             catch (Exception ex)
-        {
-            DVLD_DataAccess.clsEventLogger.LogError(ex);
-                //Console.WriteLine("Error: " + ex.Message);
+            {
+                DVLD_DataAccess.clsEventLogger.LogError(ex);
                 return false;
             }
 
