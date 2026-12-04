@@ -35,8 +35,6 @@ namespace DVLD_DataAccess
 
                     if (reader.Read())
                     {
-
-                        // The record was found
                         isFound = true;
 
                         ApplicantPersonID = (int)reader["ApplicantPersonID"];
@@ -50,19 +48,15 @@ namespace DVLD_DataAccess
 
                     }
                     else
-                    {
-                        // The record was not found
                         isFound = false;
-                    }
 
                     reader.Close();
 
 
                 }
                 catch (Exception ex)
-        {
-            DVLD_DataAccess.clsEventLogger.LogError(ex);
-                    //Console.WriteLine("Error: " + ex.Message);
+                {
+                    DVLD_DataAccess.clsEventLogger.LogError(ex);
                     isFound = false;
                 }
                 finally
@@ -73,7 +67,7 @@ namespace DVLD_DataAccess
                 return isFound;
             }
 
-        public static DataTable GetAllApplications()
+             public static DataTable GetAllApplications()
             {
 
                 DataTable dt = new DataTable();
@@ -90,10 +84,7 @@ namespace DVLD_DataAccess
                     SqlDataReader reader = command.ExecuteReader();
 
                     if (reader.HasRows)
-
-                    {
                         dt.Load(reader);
-                    }
 
                     reader.Close();
 
@@ -101,9 +92,8 @@ namespace DVLD_DataAccess
                 }
 
                 catch (Exception ex)
-        {
-            DVLD_DataAccess.clsEventLogger.LogError(ex);
-                    // Console.WriteLine("Error: " + ex.Message);
+                {
+                    DVLD_DataAccess.clsEventLogger.LogError(ex);
                 }
                 finally
                 {
@@ -119,7 +109,6 @@ namespace DVLD_DataAccess
              float PaidFees,  int CreatedByUserID)
         {
 
-            //this function will return the new person id if succeeded and -1 if not.
             int ApplicationID = -1;
 
             SqlConnection connection = new SqlConnection(clsDataAccessSettings.ConnectionString);
@@ -153,16 +142,12 @@ namespace DVLD_DataAccess
                 object result = command.ExecuteScalar();
 
                 if (result != null && int.TryParse(result.ToString(), out int insertedID))
-                {
                     ApplicationID = insertedID;
-                }
             }
 
             catch (Exception ex)
-        {
-            DVLD_DataAccess.clsEventLogger.LogError(ex);
-                //Console.WriteLine("Error: " + ex.Message);
-
+            {
+                DVLD_DataAccess.clsEventLogger.LogError(ex);
             }
 
             finally
@@ -212,9 +197,8 @@ namespace DVLD_DataAccess
 
             }
             catch (Exception ex)
-        {
-            DVLD_DataAccess.clsEventLogger.LogError(ex);
-                //Console.WriteLine("Error: " + ex.Message);
+            {
+                DVLD_DataAccess.clsEventLogger.LogError(ex);
                 return false;
             }
 
@@ -248,9 +232,8 @@ namespace DVLD_DataAccess
 
             }
             catch (Exception ex)
-        {
-            DVLD_DataAccess.clsEventLogger.LogError(ex);
-                // Console.WriteLine("Error: " + ex.Message);
+            {
+                 DVLD_DataAccess.clsEventLogger.LogError(ex);
             }
             finally
             {
@@ -285,9 +268,8 @@ namespace DVLD_DataAccess
                 reader.Close();
             }
             catch (Exception ex)
-        {
-            DVLD_DataAccess.clsEventLogger.LogError(ex);
-                //Console.WriteLine("Error: " + ex.Message);
+            {
+                DVLD_DataAccess.clsEventLogger.LogError(ex);
                 isFound = false;
             }
             finally
@@ -300,8 +282,6 @@ namespace DVLD_DataAccess
 
         public static bool DoesPersonHaveActiveApplication(int PersonID, int ApplicationTypeID)
         {
-           
-           //incase the ActiveApplication ID !=-1 return true.
             return (GetActiveApplicationID(PersonID, ApplicationTypeID) !=-1);
         }
 
@@ -325,14 +305,11 @@ namespace DVLD_DataAccess
              
 
                 if (result != null && int.TryParse(result.ToString(), out int AppID))
-                {
                     ActiveApplicationID = AppID;
-                }
             }
             catch (Exception ex)
-        {
-            DVLD_DataAccess.clsEventLogger.LogError(ex);
-                //Console.WriteLine("Error: " + ex.Message);
+            {
+                DVLD_DataAccess.clsEventLogger.LogError(ex);
                 return ActiveApplicationID;
             }
             finally
@@ -370,14 +347,13 @@ namespace DVLD_DataAccess
 
 
                 if (result != null && int.TryParse(result.ToString(), out int AppID))
-                {
                     ActiveApplicationID = AppID;
-                }
+
             }
             catch (Exception ex)
-        {
-            DVLD_DataAccess.clsEventLogger.LogError(ex);
-                //Console.WriteLine("Error: " + ex.Message);
+            {
+                DVLD_DataAccess.clsEventLogger.LogError(ex);
+
                 return ActiveApplicationID;
             }
             finally
@@ -414,9 +390,8 @@ namespace DVLD_DataAccess
 
             }
             catch (Exception ex)
-        {
-            DVLD_DataAccess.clsEventLogger.LogError(ex);
-                //Console.WriteLine("Error: " + ex.Message);
+            {
+                DVLD_DataAccess.clsEventLogger.LogError(ex);
                 return false;
             }
 
