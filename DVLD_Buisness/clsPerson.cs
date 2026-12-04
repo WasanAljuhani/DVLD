@@ -59,8 +59,7 @@ namespace DVLD_Buisness
 
         private clsPerson(int PersonID, string FirstName,string SecondName, string ThirdName,
             string LastName,string NationalNo, DateTime DateOfBirth,short Gender,
-             string Address, string Phone, string Email,
-            int NationalityCountryID, string ImagePath)
+             string Address, string Phone, string Email,int NationalityCountryID, string ImagePath)
 
         {
             this.PersonID = PersonID;
@@ -82,26 +81,16 @@ namespace DVLD_Buisness
 
         private bool _AddNewPerson()
         {
-            //call DataAccess Layer 
-
-            this.PersonID = clsPersonData.AddNewPerson(
-                this.FirstName,this.SecondName ,this.ThirdName,
-                this.LastName,this.NationalNo,
-                this.DateOfBirth, this.Gender, this.Address, this.Phone, this.Email,
-                this.NationalityCountryID, this.ImagePath);
+            this.PersonID = clsPersonData.AddNewPerson(this.FirstName,this.SecondName ,this.ThirdName,this.LastName,this.NationalNo,
+            this.DateOfBirth, this.Gender, this.Address, this.Phone, this.Email, this.NationalityCountryID, this.ImagePath);
 
             return (this.PersonID != -1);
         }
 
         private bool _UpdatePerson()
         {
-            //call DataAccess Layer 
-
-            return clsPersonData.UpdatePerson(
-                this.PersonID, this.FirstName,this.SecondName,this.ThirdName,
-                this.LastName, this.NationalNo, this.DateOfBirth, this.Gender,
-                this.Address, this.Phone, this.Email, 
-                  this.NationalityCountryID, this.ImagePath);
+            return clsPersonData.UpdatePerson( this.PersonID, this.FirstName,this.SecondName,this.ThirdName,this.LastName, 
+            this.NationalNo, this.DateOfBirth, this.Gender, this.Address, this.Phone, this.Email, this.NationalityCountryID, this.ImagePath);
         }
 
         public static clsPerson Find(int PersonID)
@@ -112,16 +101,10 @@ namespace DVLD_Buisness
             int NationalityCountryID = -1;
             short Gender = 0;
 
-            bool IsFound = clsPersonData.GetPersonInfoByID 
-                                (
-                                    PersonID, ref FirstName, ref SecondName,
-                                    ref ThirdName, ref LastName, ref NationalNo, ref DateOfBirth,
-                                    ref Gender, ref Address, ref Phone, ref Email,
-                                    ref NationalityCountryID, ref ImagePath
-                                );
+            bool IsFound = clsPersonData.GetPersonInfoByID(PersonID, ref FirstName, ref SecondName, ref ThirdName, ref LastName, 
+                ref NationalNo, ref DateOfBirth, ref Gender, ref Address, ref Phone, ref Email, ref NationalityCountryID, ref ImagePath);
 
             if (IsFound)
-                //we return new object of that person with the right data
                 return new clsPerson(PersonID, FirstName,SecondName ,ThirdName, LastName,
                           NationalNo, DateOfBirth,Gender, Address, Phone, Email,NationalityCountryID, ImagePath);
             else
@@ -135,18 +118,12 @@ namespace DVLD_Buisness
             int PersonID=-1,NationalityCountryID = -1;
             short Gender = 0;
 
-            bool IsFound = clsPersonData.GetPersonInfoByNationalNo
-                                (
-                                    NationalNo, ref PersonID, ref FirstName, ref SecondName,
-                                    ref ThirdName, ref LastName, ref DateOfBirth,
-                                    ref Gender,ref Address, ref Phone, ref Email,
-                                    ref NationalityCountryID, ref ImagePath
-                                );
+            bool IsFound = clsPersonData.GetPersonInfoByNationalNo(NationalNo, ref PersonID, ref FirstName, ref SecondName,
+            ref ThirdName, ref LastName, ref DateOfBirth,ref Gender,ref Address, ref Phone, ref Email, ref NationalityCountryID, ref ImagePath);
 
             if (IsFound)
 
-                return new clsPerson(PersonID, FirstName, SecondName, ThirdName, LastName,
-                          NationalNo, DateOfBirth,Gender, Address, Phone, Email, NationalityCountryID, ImagePath);
+                return new clsPerson(PersonID, FirstName, SecondName, ThirdName, LastName, NationalNo, DateOfBirth,Gender, Address, Phone, Email, NationalityCountryID, ImagePath);
             else
                 return null;
         }

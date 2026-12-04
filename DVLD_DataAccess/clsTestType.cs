@@ -14,8 +14,7 @@ namespace DVLD_DataAccess
     public class clsTestTypeData
     {
 
-        public static bool GetTestTypeInfoByID(int TestTypeID, 
-            ref string TestTypeTitle, ref string TestDescription ,ref float TestFees)
+        public static bool GetTestTypeInfoByID(int TestTypeID, ref string TestTypeTitle, ref string TestDescription ,ref float TestFees)
             {
                 bool isFound = false;
 
@@ -34,29 +33,21 @@ namespace DVLD_DataAccess
 
                     if (reader.Read())
                     {
-
-                        // The record was found
                         isFound = true;
 
                         TestTypeTitle = (string)reader["TestTypeTitle"];
                         TestDescription = (string)reader["TestTypeDescription"];
                         TestFees = Convert.ToSingle( reader["TestTypeFees"]);
-
                 }
                     else
-                    {
-                        // The record was not found
                         isFound = false;
-                    }
 
                     reader.Close();
 
-
                 }
                 catch (Exception ex)
-        {
-            DVLD_DataAccess.clsEventLogger.LogError(ex);
-                    //Console.WriteLine("Error: " + ex.Message);
+                {
+                    DVLD_DataAccess.clsEventLogger.LogError(ex);
                     isFound = false;
                 }
                 finally
@@ -84,20 +75,14 @@ namespace DVLD_DataAccess
                     SqlDataReader reader = command.ExecuteReader();
 
                     if (reader.HasRows)
-
-                    {
                         dt.Load(reader);
-                    }
 
                     reader.Close();
-
-
                 }
 
                 catch (Exception ex)
-        {
-            DVLD_DataAccess.clsEventLogger.LogError(ex);
-                    // Console.WriteLine("Error: " + ex.Message);
+                {
+                    DVLD_DataAccess.clsEventLogger.LogError(ex);
                 }
                 finally
                 {
@@ -116,8 +101,7 @@ namespace DVLD_DataAccess
 
             string query = @"Insert Into TestTypes (TestTypeTitle,TestTypeTitle,TestTypeFees)
                             Values (@TestTypeTitle,@TestTypeDescription,@ApplicationFees)
-                            where TestTypeID = @TestTypeID;
-                            SELECT SCOPE_IDENTITY();";
+                            where TestTypeID = @TestTypeID; SELECT SCOPE_IDENTITY();";
 
             SqlCommand command = new SqlCommand(query, connection);
 
@@ -132,16 +116,12 @@ namespace DVLD_DataAccess
                 object result = command.ExecuteScalar();
 
                 if (result != null && int.TryParse(result.ToString(), out int insertedID))
-                {
                     TestTypeID = insertedID;
-                }
             }
 
             catch (Exception ex)
-        {
-            DVLD_DataAccess.clsEventLogger.LogError(ex);
-                //Console.WriteLine("Error: " + ex.Message);
-
+            {
+                DVLD_DataAccess.clsEventLogger.LogError(ex);
             }
 
             finally
@@ -160,11 +140,8 @@ namespace DVLD_DataAccess
             int rowsAffected = 0;
             SqlConnection connection = new SqlConnection(clsDataAccessSettings.ConnectionString);
 
-            string query = @"Update  TestTypes  
-                            set TestTypeTitle = @TestTypeTitle,
-                                TestTypeDescription=@TestTypeDescription,
-                                TestTypeFees = @TestTypeFees
-                                where TestTypeID = @TestTypeID";
+            string query = @"Update  TestTypes set TestTypeTitle = @TestTypeTitle, TestTypeFees = @TestTypeFees
+                           TestTypeDescription=@TestTypeDescription, where TestTypeID = @TestTypeID";
 
             SqlCommand command = new SqlCommand(query, connection);
 
@@ -180,9 +157,8 @@ namespace DVLD_DataAccess
 
             }
             catch (Exception ex)
-        {
-            DVLD_DataAccess.clsEventLogger.LogError(ex);
-                //Console.WriteLine("Error: " + ex.Message);
+            {
+                DVLD_DataAccess.clsEventLogger.LogError(ex);
                 return false;
             }
 

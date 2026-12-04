@@ -10,13 +10,9 @@ using static System.Net.Mime.MediaTypeNames;
 namespace DVLD_DataAccess
 {
     public class clsApplicationData
-    {
-      
-
-        public static bool GetApplicationInfoByID(int ApplicationID, 
-            ref int ApplicantPersonID, ref DateTime ApplicationDate, ref int ApplicationTypeID, 
-            ref byte ApplicationStatus,ref DateTime LastStatusDate,
-            ref float PaidFees, ref int CreatedByUserID)
+    {   
+        public static bool GetApplicationInfoByID(int ApplicationID,  ref int ApplicantPersonID, ref DateTime ApplicationDate, 
+        ref int ApplicationTypeID, ref byte ApplicationStatus,ref DateTime LastStatusDate, ref float PaidFees, ref int CreatedByUserID)
             {
                 bool isFound = false;
 
@@ -45,7 +41,6 @@ namespace DVLD_DataAccess
                         PaidFees = Convert.ToSingle(reader["PaidFees"]);
                         CreatedByUserID = (int)reader["CreatedByUserID"];
 
-
                     }
                     else
                         isFound = false;
@@ -67,7 +62,7 @@ namespace DVLD_DataAccess
                 return isFound;
             }
 
-             public static DataTable GetAllApplications()
+        public static DataTable GetAllApplications()
             {
 
                 DataTable dt = new DataTable();
@@ -85,6 +80,7 @@ namespace DVLD_DataAccess
 
                     if (reader.HasRows)
                         dt.Load(reader);
+
 
                     reader.Close();
 
@@ -159,7 +155,6 @@ namespace DVLD_DataAccess
             return ApplicationID;
         }
 
-
         public static bool UpdateApplication(int ApplicationID, int ApplicantPersonID, DateTime ApplicationDate, int ApplicationTypeID,
              byte ApplicationStatus, DateTime LastStatusDate,
              float PaidFees, int CreatedByUserID)
@@ -217,8 +212,7 @@ namespace DVLD_DataAccess
 
             SqlConnection connection = new SqlConnection(clsDataAccessSettings.ConnectionString);
 
-            string query = @"Delete Applications 
-                                where ApplicationID = @ApplicationID";
+            string query = @"Delete Applications   where ApplicationID = @ApplicationID";
 
             SqlCommand command = new SqlCommand(query, connection);
 
@@ -233,7 +227,7 @@ namespace DVLD_DataAccess
             }
             catch (Exception ex)
             {
-                 DVLD_DataAccess.clsEventLogger.LogError(ex);
+                DVLD_DataAccess.clsEventLogger.LogError(ex);
             }
             finally
             {
@@ -347,13 +341,13 @@ namespace DVLD_DataAccess
 
 
                 if (result != null && int.TryParse(result.ToString(), out int AppID))
+                {
                     ActiveApplicationID = AppID;
-
+                }
             }
             catch (Exception ex)
-            {
+            {     
                 DVLD_DataAccess.clsEventLogger.LogError(ex);
-
                 return ActiveApplicationID;
             }
             finally
@@ -370,11 +364,8 @@ namespace DVLD_DataAccess
             int rowsAffected = 0;
             SqlConnection connection = new SqlConnection(clsDataAccessSettings.ConnectionString);
 
-            string query = @"Update  Applications  
-                            set 
-                                ApplicationStatus = @NewStatus, 
-                                LastStatusDate = @LastStatusDate
-                            where ApplicationID=@ApplicationID;";
+            string query = @"Update  Applications set ApplicationStatus = @NewStatus, LastStatusDate = @LastStatusDate
+                           where ApplicationID=@ApplicationID;";
 
             SqlCommand command = new SqlCommand(query, connection);
 

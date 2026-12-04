@@ -14,11 +14,8 @@ namespace DVLD_DataAccess
     public class clsDetainedLicenseData
     {
 
-        public static bool GetDetainedLicenseInfoByID(int DetainID, 
-            ref int LicenseID, ref DateTime DetainDate,
-            ref float FineFees,ref int CreatedByUserID, 
-            ref bool IsReleased, ref DateTime ReleaseDate, 
-            ref int ReleasedByUserID,ref int ReleaseApplicationID)
+        public static bool GetDetainedLicenseInfoByID(int DetainID, ref int LicenseID, ref DateTime DetainDate, ref float FineFees,
+            ref int CreatedByUserID, ref bool IsReleased, ref DateTime ReleaseDate,  ref int ReleasedByUserID,ref int ReleaseApplicationID)
             {
                 bool isFound = false;
 
@@ -37,51 +34,40 @@ namespace DVLD_DataAccess
 
                     if (reader.Read())
                     {
-
-                        // The record was found
                         isFound = true;
 
-                    LicenseID = (int)reader["LicenseID"];
-                    DetainDate = (DateTime)reader["DetainDate"];
-                    FineFees = Convert.ToSingle(reader["FineFees"]);
-                    CreatedByUserID = (int)reader["CreatedByUserID"];
+                        LicenseID = (int)reader["LicenseID"];
+                        DetainDate = (DateTime)reader["DetainDate"];
+                        FineFees = Convert.ToSingle(reader["FineFees"]);
+                        CreatedByUserID = (int)reader["CreatedByUserID"];
+                        IsReleased = (bool)reader["IsReleased"];
 
-                    IsReleased = (bool)reader["IsReleased"];
+                       if(reader["ReleaseDate"]==DBNull.Value ) 
+                          ReleaseDate = DateTime.MaxValue;
+                       else
+                          ReleaseDate = (DateTime)reader["ReleaseDate"];
 
-                    if(reader["ReleaseDate"]==DBNull.Value ) 
-                   
-                        ReleaseDate = DateTime.MaxValue;
-                    else
-                        ReleaseDate = (DateTime)reader["ReleaseDate"];
-
-
-                    if (reader["ReleasedByUserID"] == DBNull.Value)
-
-                        ReleasedByUserID = -1;
-                    else
-                        ReleasedByUserID = (int)reader["ReleasedByUserID"];
-
-                    if (reader["ReleaseApplicationID"] == DBNull.Value)
-
-                        ReleaseApplicationID = -1;
-                    else
-                        ReleaseApplicationID = (int)reader["ReleaseApplicationID"];
+                       if (reader["ReleasedByUserID"] == DBNull.Value)              
+                           ReleasedByUserID = -1;
+                       else
+                           ReleasedByUserID = (int)reader["ReleasedByUserID"];
+                     
+                       if (reader["ReleaseApplicationID"] == DBNull.Value)  
+                           ReleaseApplicationID = -1;
+                       else
+                           ReleaseApplicationID = (int)reader["ReleaseApplicationID"];
 
                 }
                     else
-                    {
-                        // The record was not found
                         isFound = false;
-                    }
 
                     reader.Close();
 
 
                 }
                 catch (Exception ex)
-        {
-            DVLD_DataAccess.clsEventLogger.LogError(ex);
-                    //Console.WriteLine("Error: " + ex.Message);
+                {
+                    DVLD_DataAccess.clsEventLogger.LogError(ex);
                     isFound = false;
                 }
                 finally
@@ -93,11 +79,8 @@ namespace DVLD_DataAccess
             }
 
         
-        public static bool GetDetainedLicenseInfoByLicenseID(int LicenseID,
-         ref int DetainID, ref DateTime DetainDate,
-         ref float FineFees, ref int CreatedByUserID,
-         ref bool IsReleased, ref DateTime ReleaseDate,
-         ref int ReleasedByUserID, ref int ReleaseApplicationID)
+        public static bool GetDetainedLicenseInfoByLicenseID(int LicenseID, ref int DetainID, ref DateTime DetainDate, ref float FineFees, 
+         ref int CreatedByUserID, ref bool IsReleased, ref DateTime ReleaseDate, ref int ReleasedByUserID, ref int ReleaseApplicationID)
         {
             bool isFound = false;
 
@@ -116,51 +99,40 @@ namespace DVLD_DataAccess
 
                 if (reader.Read())
                 {
-
-                    // The record was found
                     isFound = true;
 
                     DetainID = (int)reader["DetainID"];
                     DetainDate = (DateTime)reader["DetainDate"];
                     FineFees = Convert.ToSingle(reader["FineFees"]);
                     CreatedByUserID = (int)reader["CreatedByUserID"];
-
                     IsReleased = (bool)reader["IsReleased"];
 
                     if (reader["ReleaseDate"] == DBNull.Value)
-
                         ReleaseDate = DateTime.MaxValue;
                     else
                         ReleaseDate = (DateTime)reader["ReleaseDate"];
 
-
                     if (reader["ReleasedByUserID"] == DBNull.Value)
-
                         ReleasedByUserID = -1;
                     else
                         ReleasedByUserID = (int)reader["ReleasedByUserID"];
 
                     if (reader["ReleaseApplicationID"] == DBNull.Value)
-
                         ReleaseApplicationID = -1;
                     else
                         ReleaseApplicationID = (int)reader["ReleaseApplicationID"];
 
                 }
                 else
-                {
-                    // The record was not found
                     isFound = false;
-                }
 
                 reader.Close();
 
 
             }
             catch (Exception ex)
-        {
-            DVLD_DataAccess.clsEventLogger.LogError(ex);
-                //Console.WriteLine("Error: " + ex.Message);
+            {
+                DVLD_DataAccess.clsEventLogger.LogError(ex);
                 isFound = false;
             }
             finally
@@ -188,10 +160,7 @@ namespace DVLD_DataAccess
                     SqlDataReader reader = command.ExecuteReader();
 
                     if (reader.HasRows)
-
-                    {
                         dt.Load(reader);
-                    }
 
                     reader.Close();
 
@@ -199,9 +168,8 @@ namespace DVLD_DataAccess
                 }
 
                 catch (Exception ex)
-        {
-            DVLD_DataAccess.clsEventLogger.LogError(ex);
-                    // Console.WriteLine("Error: " + ex.Message);
+                {
+                    DVLD_DataAccess.clsEventLogger.LogError(ex);
                 }
                 finally
                 {
@@ -212,30 +180,14 @@ namespace DVLD_DataAccess
 
             }
 
-        public static int AddNewDetainedLicense(
-            int LicenseID,  DateTime DetainDate,
-            float FineFees,  int CreatedByUserID)
+        public static int AddNewDetainedLicense(int LicenseID,  DateTime DetainDate, float FineFees,  int CreatedByUserID)
         {
             int DetainID = -1;
 
             SqlConnection connection = new SqlConnection(clsDataAccessSettings.ConnectionString);
 
-            string query = @"INSERT INTO dbo.DetainedLicenses
-                               (LicenseID,
-                               DetainDate,
-                               FineFees,
-                               CreatedByUserID,
-                               IsReleased
-                               )
-                            VALUES
-                               (@LicenseID,
-                               @DetainDate, 
-                               @FineFees, 
-                               @CreatedByUserID,
-                               0
-                             );
-                            
-                            SELECT SCOPE_IDENTITY();";
+            string query = @"INSERT INTO dbo.DetainedLicenses (LicenseID, DetainDate, FineFees, CreatedByUserID, IsReleased)
+                            VALUES (@LicenseID, @DetainDate, @FineFees, @CreatedByUserID, 0 ); SELECT SCOPE_IDENTITY();";
 
             SqlCommand command = new SqlCommand(query, connection);
 
@@ -251,16 +203,12 @@ namespace DVLD_DataAccess
                 object result = command.ExecuteScalar();
 
                 if (result != null && int.TryParse(result.ToString(), out int insertedID))
-                {
                     DetainID = insertedID;
-                }
             }
 
             catch (Exception ex)
-        {
-            DVLD_DataAccess.clsEventLogger.LogError(ex);
-                //Console.WriteLine("Error: " + ex.Message);
-
+            {
+                DVLD_DataAccess.clsEventLogger.LogError(ex);
             }
 
             finally
@@ -273,20 +221,14 @@ namespace DVLD_DataAccess
 
         }
 
-        public static bool UpdateDetainedLicense(int DetainID, 
-            int LicenseID, DateTime DetainDate,
-            float FineFees, int CreatedByUserID)
+        public static bool UpdateDetainedLicense(int DetainID, int LicenseID, DateTime DetainDate,float FineFees, int CreatedByUserID)
         {
 
             int rowsAffected = 0;
             SqlConnection connection = new SqlConnection(clsDataAccessSettings.ConnectionString);
 
-            string query = @"UPDATE dbo.DetainedLicenses
-                              SET LicenseID = @LicenseID, 
-                              DetainDate = @DetainDate, 
-                              FineFees = @FineFees,
-                              CreatedByUserID = @CreatedByUserID,   
-                              WHERE DetainID=@DetainID;";
+            string query = @"UPDATE dbo.DetainedLicenses SET LicenseID = @LicenseID, DetainDate = @DetainDate, 
+                           FineFees = @FineFees, CreatedByUserID = @CreatedByUserID, WHERE DetainID=@DetainID;";
 
             SqlCommand command = new SqlCommand(query, connection);
 
@@ -304,10 +246,8 @@ namespace DVLD_DataAccess
 
             }
             catch (Exception ex)
-        {
-            DVLD_DataAccess.clsEventLogger.LogError(ex);
-            DVLD_DataAccess.clsEventLogger.LogError(ex);
-                //Console.WriteLine("Error: " + ex.Message);
+            {
+                DVLD_DataAccess.clsEventLogger.LogError(ex);
                 return false;
             }
 
@@ -319,19 +259,14 @@ namespace DVLD_DataAccess
             return (rowsAffected > 0);
         }
 
-
-        public static bool ReleaseDetainedLicense(int DetainID,
-                 int ReleasedByUserID, int ReleaseApplicationID)
+        public static bool ReleaseDetainedLicense(int DetainID, int ReleasedByUserID, int ReleaseApplicationID)
         {
 
             int rowsAffected = 0;
             SqlConnection connection = new SqlConnection(clsDataAccessSettings.ConnectionString);
 
-            string query = @"UPDATE dbo.DetainedLicenses
-                              SET IsReleased = 1, 
-                              ReleaseDate = @ReleaseDate, 
-                              ReleaseApplicationID = @ReleaseApplicationID   
-                              WHERE DetainID=@DetainID;";
+            string query = @"UPDATE dbo.DetainedLicenses SET IsReleased = 1, ReleaseDate = @ReleaseDate, 
+                           ReleaseApplicationID = @ReleaseApplicationID WHERE DetainID=@DetainID;";
 
             SqlCommand command = new SqlCommand(query, connection);
 
@@ -348,7 +283,6 @@ namespace DVLD_DataAccess
             catch (Exception ex)
             {
                 DVLD_DataAccess.clsEventLogger.LogError(ex);
-                //Console.WriteLine("Error: " + ex.Message);
                 return false;
             }
 
@@ -366,11 +300,7 @@ namespace DVLD_DataAccess
 
             SqlConnection connection = new SqlConnection(clsDataAccessSettings.ConnectionString);
 
-            string query = @"select IsDetained=1 
-                            from detainedLicenses 
-                            where 
-                            LicenseID=@LicenseID 
-                            and IsReleased=0;";
+            string query = @"select IsDetained=1 from detainedLicenses where LicenseID=@LicenseID and IsReleased=0;";
 
             SqlCommand command = new SqlCommand(query, connection);
 
@@ -383,16 +313,12 @@ namespace DVLD_DataAccess
                 object result = command.ExecuteScalar();
 
                 if (result != null )
-                {
                     IsDetained = Convert.ToBoolean(result);
-                }
             }
 
             catch (Exception ex)
-        {
-            DVLD_DataAccess.clsEventLogger.LogError(ex);
-                //Console.WriteLine("Error: " + ex.Message);
-
+            {
+                DVLD_DataAccess.clsEventLogger.LogError(ex);
             }
 
             finally
@@ -402,7 +328,7 @@ namespace DVLD_DataAccess
 
 
             return IsDetained;
-            ;
+            
 
         }
 

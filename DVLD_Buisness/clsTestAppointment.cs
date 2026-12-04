@@ -42,9 +42,8 @@ namespace DVLD_Buisness
 
         }
 
-        public clsTestAppointment(int TestAppointmentID, clsTestType.enTestType TestTypeID,
-           int LocalDrivingLicenseApplicationID, DateTime AppointmentDate, float PaidFees, 
-           int CreatedByUserID ,bool IsLocked, int RetakeTestApplicationID)
+        public clsTestAppointment(int TestAppointmentID, clsTestType.enTestType TestTypeID, int LocalDrivingLicenseApplicationID, 
+            DateTime AppointmentDate, float PaidFees, int CreatedByUserID ,bool IsLocked, int RetakeTestApplicationID)
 
         {
             this.TestAppointmentID = TestAppointmentID;
@@ -61,8 +60,6 @@ namespace DVLD_Buisness
 
         private bool _AddNewTestAppointment()
         {
-            //call DataAccess Layer 
-
             this.TestAppointmentID = clsTestAppointmentData.AddNewTestAppointment((int) this.TestTypeID,this.LocalDrivingLicenseApplicationID,
                 this.AppointmentDate,this.PaidFees,this.CreatedByUserID,this.RetakeTestApplicationID);
 
@@ -71,8 +68,7 @@ namespace DVLD_Buisness
 
         private bool _UpdateTestAppointment()
         {
-            //call DataAccess Layer 
-
+ 
             return clsTestAppointmentData.UpdateTestAppointment(this.TestAppointmentID, (int) this.TestTypeID, this.LocalDrivingLicenseApplicationID,
                 this.AppointmentDate, this.PaidFees, this.CreatedByUserID,this.IsLocked,this.RetakeTestApplicationID);
         }
@@ -83,10 +79,10 @@ namespace DVLD_Buisness
             DateTime AppointmentDate = DateTime.Now;  float PaidFees = 0;  
             int CreatedByUserID = -1; bool IsLocked=false;int RetakeTestApplicationID = -1;
 
-            if (clsTestAppointmentData.GetTestAppointmentInfoByID(TestAppointmentID, ref  TestTypeID, ref  LocalDrivingLicenseApplicationID,
-            ref   AppointmentDate, ref  PaidFees, ref  CreatedByUserID, ref IsLocked, ref RetakeTestApplicationID))
+            if (clsTestAppointmentData.GetTestAppointmentInfoByID(TestAppointmentID, ref TestTypeID, ref LocalDrivingLicenseApplicationID,
+            ref AppointmentDate, ref PaidFees, ref CreatedByUserID, ref IsLocked, ref RetakeTestApplicationID))
 
-                return new clsTestAppointment(TestAppointmentID,  (clsTestType.enTestType) TestTypeID,  LocalDrivingLicenseApplicationID,
+                return new clsTestAppointment(TestAppointmentID, (clsTestType.enTestType)TestTypeID, LocalDrivingLicenseApplicationID,
              AppointmentDate,  PaidFees,  CreatedByUserID, IsLocked, RetakeTestApplicationID);
             else
                 return null;

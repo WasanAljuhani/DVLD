@@ -10,16 +10,13 @@ namespace DVLD_Buisness
 
         public enum enMode { AddNew = 0, Update = 1 };
         public enMode Mode = enMode.AddNew;
-
         public clsPerson PersonInfo;
-
         public int DriverID { set; get; }
         public int PersonID { set; get; }
         public int CreatedByUserID { set; get; }
         public DateTime CreatedDate {  get; }
 
         public clsDriver()
-
         {
             this.DriverID = -1;
             this.PersonID = -1;
@@ -30,7 +27,6 @@ namespace DVLD_Buisness
         }
 
         public clsDriver(int DriverID, int PersonID,int CreatedByUserID, DateTime CreatedDate)
-
         {
             this.DriverID = DriverID;
             this.PersonID = PersonID;
@@ -43,24 +39,17 @@ namespace DVLD_Buisness
 
         private bool _AddNewDriver()
         {
-            //call DataAccess Layer 
-
             this.DriverID = clsDriverData.AddNewDriver( PersonID,  CreatedByUserID);
-              
-
             return (this.DriverID != -1);
         }
 
         private bool _UpdateDriver()
         {
-            //call DataAccess Layer 
-
             return clsDriverData.UpdateDriver(this.DriverID,this.PersonID,this.CreatedByUserID);
         }
 
         public static clsDriver FindByDriverID(int DriverID)
-        {
-            
+        {           
             int PersonID = -1; int CreatedByUserID = -1;DateTime CreatedDate= DateTime.Now; 
 
             if (clsDriverData.GetDriverInfoByDriverID(DriverID, ref PersonID,ref CreatedByUserID,ref CreatedDate))
@@ -73,7 +62,6 @@ namespace DVLD_Buisness
 
         public static clsDriver FindByPersonID(int PersonID)
         {
-
             int DriverID = -1; int CreatedByUserID = -1; DateTime CreatedDate = DateTime.Now;
 
             if (clsDriverData.GetDriverInfoByPersonID( PersonID, ref DriverID,  ref CreatedByUserID, ref CreatedDate))

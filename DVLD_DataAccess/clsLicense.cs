@@ -16,8 +16,8 @@ namespace DVLD_DataAccess
     {
 
         public static bool GetLicenseInfoByID(int LicenseID,ref int ApplicationID, ref int DriverID, ref int LicenseClass,
-            ref DateTime IssueDate, ref DateTime ExpirationDate,ref string Notes,
-            ref float PaidFees,ref bool IsActive, ref byte IssueReason, ref int CreatedByUserID)
+        ref DateTime IssueDate, ref DateTime ExpirationDate,ref string Notes, ref float PaidFees,ref bool IsActive, 
+        ref byte IssueReason, ref int CreatedByUserID)
             {
                 bool isFound = false;
 
@@ -36,8 +36,6 @@ namespace DVLD_DataAccess
 
                     if (reader.Read())
                     {
-
-                        // The record was found
                         isFound = true;
                         ApplicationID= (int)reader["ApplicationID"];
                         DriverID  = (int)reader["DriverID"];
@@ -58,19 +56,15 @@ namespace DVLD_DataAccess
 
                 }
                     else
-                    {
-                        // The record was not found
                         isFound = false;
-                    }
 
                     reader.Close();
 
 
                 }
                 catch (Exception ex)
-        {
-            DVLD_DataAccess.clsEventLogger.LogError(ex);
-                    //Console.WriteLine("Error: " + ex.Message);
+                {
+                    DVLD_DataAccess.clsEventLogger.LogError(ex);
                     isFound = false;
                 }
                 finally
@@ -98,10 +92,8 @@ namespace DVLD_DataAccess
                     SqlDataReader reader = command.ExecuteReader();
 
                     if (reader.HasRows)
-
-                    {
-                        dt.Load(reader);
-                    }
+                      dt.Load(reader);
+                    
 
                     reader.Close();
 
@@ -109,9 +101,8 @@ namespace DVLD_DataAccess
                 }
 
                 catch (Exception ex)
-        {
-            DVLD_DataAccess.clsEventLogger.LogError(ex);
-                    // Console.WriteLine("Error: " + ex.Message);
+                {
+                    DVLD_DataAccess.clsEventLogger.LogError(ex);
                 }
                 finally
                 {
@@ -128,15 +119,9 @@ namespace DVLD_DataAccess
             DataTable dt = new DataTable();
             SqlConnection connection = new SqlConnection(clsDataAccessSettings.ConnectionString);
 
-            string query = @"SELECT     
-                           Licenses.LicenseID,
-                           ApplicationID,
-		                   LicenseClasses.ClassName, Licenses.IssueDate, 
-		                   Licenses.ExpirationDate, Licenses.IsActive
-                           FROM Licenses INNER JOIN
-                                LicenseClasses ON Licenses.LicenseClass = LicenseClasses.LicenseClassID
-                            where DriverID=@DriverID
-                            Order By IsActive Desc, ExpirationDate Desc";
+            string query = @"SELECT Licenses.LicenseID, ApplicationID, LicenseClasses.ClassName, Licenses.IssueDate, Licenses.ExpirationDate, Licenses.IsActive
+                           FROM Licenses INNER JOIN LicenseClasses ON Licenses.LicenseClass = LicenseClasses.LicenseClassID
+                            where DriverID=@DriverID Order By IsActive Desc, ExpirationDate Desc";
 
             SqlCommand command = new SqlCommand(query, connection);
             command.Parameters.AddWithValue("@DriverID", DriverID);
@@ -147,11 +132,8 @@ namespace DVLD_DataAccess
 
                 SqlDataReader reader = command.ExecuteReader();
 
-                if (reader.HasRows)
-
-                {
+                if (reader.HasRows)               
                     dt.Load(reader);
-                }
 
                 reader.Close();
 
@@ -159,9 +141,8 @@ namespace DVLD_DataAccess
             }
 
             catch (Exception ex)
-        {
-            DVLD_DataAccess.clsEventLogger.LogError(ex);
-                // Console.WriteLine("Error: " + ex.Message);
+            {
+                DVLD_DataAccess.clsEventLogger.LogError(ex);
             }
             finally
             {
@@ -172,44 +153,23 @@ namespace DVLD_DataAccess
 
         }
 
-        public static int AddNewLicense(  int ApplicationID, int DriverID,  int LicenseClass,
-             DateTime IssueDate,  DateTime ExpirationDate,  string Notes,
-             float PaidFees,  bool IsActive,byte IssueReason,  int CreatedByUserID)
+        public static int AddNewLicense(  int ApplicationID, int DriverID,  int LicenseClass,DateTime IssueDate,  
+            DateTime ExpirationDate,  string Notes, float PaidFees,  bool IsActive,byte IssueReason,  int CreatedByUserID)
         {
             int LicenseID = -1;
 
             SqlConnection connection = new SqlConnection(clsDataAccessSettings.ConnectionString);
 
-            string query = @"
-                              INSERT INTO Licenses
-                               (ApplicationID,
-                                DriverID,
-                                LicenseClass,
-                                IssueDate,
-                                ExpirationDate,
-                                Notes,
-                                PaidFees,
-                                IsActive,IssueReason,
-                                CreatedByUserID)
-                         VALUES
-                               (
-                               @ApplicationID,
-                               @DriverID,
-                               @LicenseClass,
-                               @IssueDate,
-                               @ExpirationDate,
-                               @Notes,
-                               @PaidFees,
-                               @IsActive,@IssueReason, 
-                               @CreatedByUserID);
-                            SELECT SCOPE_IDENTITY();";
+            string query = @"INSERT INTO Licenses (ApplicationID, DriverID, LicenseClass, IssueDate, ExpirationDate,
+                           Notes,PaidFees, IsActive,IssueReason, CreatedByUserID)
+                           VALUES (@ApplicationID, @DriverID, @LicenseClass,@IssueDate, @ExpirationDate @Notes, 
+                           @PaidFees, @IsActive,@IssueReason, @CreatedByUserID); SELECT SCOPE_IDENTITY();";
 
             SqlCommand command = new SqlCommand(query, connection);
             command.Parameters.AddWithValue("@ApplicationID", ApplicationID);
             command.Parameters.AddWithValue("@DriverID", DriverID);
             command.Parameters.AddWithValue("@LicenseClass", LicenseClass);
             command.Parameters.AddWithValue("@IssueDate", IssueDate);
-
             command.Parameters.AddWithValue("@ExpirationDate", ExpirationDate);
 
             if (Notes == "")
@@ -219,29 +179,21 @@ namespace DVLD_DataAccess
 
             command.Parameters.AddWithValue("@PaidFees", PaidFees);
             command.Parameters.AddWithValue("@IsActive", IsActive);
-            command.Parameters.AddWithValue("@IssueReason", IssueReason);
-     
+            command.Parameters.AddWithValue("@IssueReason", IssueReason);   
             command.Parameters.AddWithValue("@CreatedByUserID", CreatedByUserID);
-           
-
 
             try
             {
                 connection.Open();
-
                 object result = command.ExecuteScalar();
 
                 if (result != null && int.TryParse(result.ToString(), out int insertedID))
-                {
                     LicenseID = insertedID;
-                }
             }
 
             catch (Exception ex)
-        {
-            DVLD_DataAccess.clsEventLogger.LogError(ex);
-                //Console.WriteLine("Error: " + ex.Message);
-
+            {
+                DVLD_DataAccess.clsEventLogger.LogError(ex);
             }
 
             finally
@@ -254,24 +206,16 @@ namespace DVLD_DataAccess
 
         }
 
-        public static bool UpdateLicense(int LicenseID ,int ApplicationID, int DriverID, int LicenseClass,
-             DateTime IssueDate, DateTime ExpirationDate, string Notes,
-             float PaidFees, bool IsActive,byte IssueReason, int CreatedByUserID)
+        public static bool UpdateLicense(int LicenseID ,int ApplicationID, int DriverID, int LicenseClass, DateTime IssueDate, 
+        DateTime ExpirationDate, string Notes, float PaidFees, bool IsActive,byte IssueReason, int CreatedByUserID)
         {
 
             int rowsAffected = 0;
             SqlConnection connection = new SqlConnection(clsDataAccessSettings.ConnectionString);
 
-            string query = @"UPDATE Licenses
-                           SET ApplicationID=@ApplicationID, DriverID = @DriverID,
-                              LicenseClass = @LicenseClass,
-                              IssueDate = @IssueDate,
-                              ExpirationDate = @ExpirationDate,
-                              Notes = @Notes,
-                              PaidFees = @PaidFees,
-                              IsActive = @IsActive,IssueReason=@IssueReason,
-                              CreatedByUserID = @CreatedByUserID
-                         WHERE LicenseID=@LicenseID";
+            string query = @"UPDATE Licenses SET ApplicationID=@ApplicationID, DriverID = @DriverID,LicenseClass = @LicenseClass,
+                           IssueDate = @IssueDate, ExpirationDate = @ExpirationDate, Notes = @Notes, PaidFees = @PaidFees,
+                           IsActive = @IsActive,IssueReason=@IssueReason, CreatedByUserID = @CreatedByUserID WHERE LicenseID=@LicenseID";
 
             SqlCommand command = new SqlCommand(query, connection);
 
@@ -299,9 +243,8 @@ namespace DVLD_DataAccess
 
             }
             catch (Exception ex)
-        {
-            DVLD_DataAccess.clsEventLogger.LogError(ex);
-                //Console.WriteLine("Error: " + ex.Message);
+            {
+                DVLD_DataAccess.clsEventLogger.LogError(ex);
                 return false;
             }
 
@@ -319,14 +262,8 @@ namespace DVLD_DataAccess
 
             SqlConnection connection = new SqlConnection(clsDataAccessSettings.ConnectionString);
 
-            string query = @"SELECT        Licenses.LicenseID
-                            FROM Licenses INNER JOIN
-                                                     Drivers ON Licenses.DriverID = Drivers.DriverID
-                            WHERE  
-                             
-                             Licenses.LicenseClass = @LicenseClass 
-                              AND Drivers.PersonID = @PersonID
-                              And IsActive=1;";
+            string query = @"SELECT Licenses.LicenseID FROM Licenses INNER JOIN Drivers ON Licenses.DriverID = Drivers.DriverID
+                            WHERE Licenses.LicenseClass = @LicenseClass AND Drivers.PersonID = @PersonID And IsActive=1;";
 
             SqlCommand command = new SqlCommand(query, connection);
 
@@ -340,16 +277,12 @@ namespace DVLD_DataAccess
                 object result = command.ExecuteScalar();
 
                 if (result != null && int.TryParse(result.ToString(), out int insertedID))
-                {
                     LicenseID = insertedID;
-                }
             }
 
             catch (Exception ex)
-        {
-            DVLD_DataAccess.clsEventLogger.LogError(ex);
-                //Console.WriteLine("Error: " + ex.Message);
-
+            {
+                DVLD_DataAccess.clsEventLogger.LogError(ex);
             }
 
             finally
@@ -367,11 +300,7 @@ namespace DVLD_DataAccess
             int rowsAffected = 0;
             SqlConnection connection = new SqlConnection(clsDataAccessSettings.ConnectionString);
 
-            string query = @"UPDATE Licenses
-                           SET 
-                              IsActive = 0
-                             
-                         WHERE LicenseID=@LicenseID";
+            string query = @"UPDATE Licenses SET IsActive = 0 WHERE LicenseID=@LicenseID";
 
             SqlCommand command = new SqlCommand(query, connection);
 
@@ -385,9 +314,8 @@ namespace DVLD_DataAccess
 
             }
             catch (Exception ex)
-        {
-            DVLD_DataAccess.clsEventLogger.LogError(ex);
-                //Console.WriteLine("Error: " + ex.Message);
+            {
+                DVLD_DataAccess.clsEventLogger.LogError(ex);
                 return false;
             }
 

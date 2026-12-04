@@ -11,11 +11,9 @@ using static DVLD_Buisness.clsTestType;
 namespace DVLD_Buisness
 {
     public   class clsLocalDrivingLicenseApplication : clsApplication
-
     {
         public enum enMode { AddNew = 0, Update = 1 };
         public enMode Mode = enMode.AddNew;
-
         public int LocalDrivingLicenseApplicationID { set; get; }
         public int LicenseClassID { set; get; }
         public clsLicenseClass LicenseClassInfo;
@@ -28,20 +26,15 @@ namespace DVLD_Buisness
         }
 
         public clsLocalDrivingLicenseApplication()
-
         {
             this.LocalDrivingLicenseApplicationID = -1;
             this.LicenseClassID = -1;
-            
-           
+                    
             Mode = enMode.AddNew;
-
         }
 
         private clsLocalDrivingLicenseApplication(int LocalDrivingLicenseApplicationID, int ApplicationID, int ApplicantPersonID, 
-            DateTime ApplicationDate, int ApplicationTypeID,
-             enApplicationStatus ApplicationStatus, DateTime LastStatusDate,
-             float PaidFees, int CreatedByUserID, int LicenseClassID)
+            DateTime ApplicationDate, int ApplicationTypeID, enApplicationStatus ApplicationStatus, DateTime LastStatusDate, float PaidFees, int CreatedByUserID, int LicenseClassID)
 
         {
             this.LocalDrivingLicenseApplicationID= LocalDrivingLicenseApplicationID; ;
@@ -60,28 +53,20 @@ namespace DVLD_Buisness
 
         private bool _AddNewLocalDrivingLicenseApplication()
         {
-            //call DataAccess Layer 
-            
-            this.LocalDrivingLicenseApplicationID = clsLocalDrivingLicenseApplicationData.AddNewLocalDrivingLicenseApplication
-                (
-                this.ApplicationID, this.LicenseClassID);
+            this.LocalDrivingLicenseApplicationID = clsLocalDrivingLicenseApplicationData.AddNewLocalDrivingLicenseApplication (this.ApplicationID, this.LicenseClassID);
 
             return (this.LocalDrivingLicenseApplicationID != -1);
         }
 
         private bool _UpdateLocalDrivingLicenseApplication()
         {
-            //call DataAccess Layer 
-
-            return clsLocalDrivingLicenseApplicationData.UpdateLocalDrivingLicenseApplication
-                (
-                this.LocalDrivingLicenseApplicationID ,this.ApplicationID, this.LicenseClassID);
+            return clsLocalDrivingLicenseApplicationData.UpdateLocalDrivingLicenseApplication( this.LocalDrivingLicenseApplicationID ,this.ApplicationID, this.LicenseClassID);
            
         }
 
         public static clsLocalDrivingLicenseApplication  FindByLocalDrivingAppLicenseID(int LocalDrivingLicenseApplicationID)
         {
-            // 
+            
             int ApplicationID=-1, LicenseClassID=-1;
 
             bool IsFound = clsLocalDrivingLicenseApplicationData.GetLocalDrivingLicenseApplicationInfoByID
@@ -90,16 +75,12 @@ namespace DVLD_Buisness
 
             if (IsFound)
             { 
-               //now we find the base application
                 clsApplication Application = clsApplication.FindBaseApplication(ApplicationID);
 
-                //we return new object of that person with the right data
-                return new clsLocalDrivingLicenseApplication(
-                    LocalDrivingLicenseApplicationID, Application.ApplicationID, 
-                    Application.ApplicantPersonID,
-                                     Application.ApplicationDate, Application.ApplicationTypeID,
-                                    (enApplicationStatus)Application.ApplicationStatus, Application.LastStatusDate,
-                                     Application.PaidFees, Application.CreatedByUserID,LicenseClassID);
+                return new clsLocalDrivingLicenseApplication(LocalDrivingLicenseApplicationID, Application.ApplicationID,
+               Application.ApplicantPersonID, Application.ApplicationDate, Application.ApplicationTypeID, 
+               (enApplicationStatus)Application.ApplicationStatus, Application.LastStatusDate, Application.PaidFees, 
+               Application.CreatedByUserID,LicenseClassID);
             }
             else
                 return null;
@@ -109,7 +90,6 @@ namespace DVLD_Buisness
 
         public static clsLocalDrivingLicenseApplication FindByApplicationID(int ApplicationID)
         {
-            // 
             int LocalDrivingLicenseApplicationID = -1, LicenseClassID = -1;
 
             bool IsFound = clsLocalDrivingLicenseApplicationData.GetLocalDrivingLicenseApplicationInfoByApplicationID 
@@ -117,41 +97,29 @@ namespace DVLD_Buisness
 
 
             if (IsFound)
-            {
-                //now we find the base application
+            {       
                 clsApplication Application = clsApplication.FindBaseApplication(ApplicationID);
 
-                //we return new object of that person with the right data
-                return new clsLocalDrivingLicenseApplication(
-                    LocalDrivingLicenseApplicationID, Application.ApplicationID,
-                    Application.ApplicantPersonID,
-                                     Application.ApplicationDate, Application.ApplicationTypeID,
-                                    (enApplicationStatus)Application.ApplicationStatus, Application.LastStatusDate,
-                                     Application.PaidFees, Application.CreatedByUserID, LicenseClassID);
+                return new clsLocalDrivingLicenseApplication(LocalDrivingLicenseApplicationID, Application.ApplicationID,
+                Application.ApplicantPersonID, Application.ApplicationDate, Application.ApplicationTypeID, (enApplicationStatus)Application.ApplicationStatus,
+                Application.LastStatusDate,Application.PaidFees, Application.CreatedByUserID, LicenseClassID);
             }
             else
                 return null;
-
 
         }
 
         public bool  Save()
         {
-          
-           //Because of inheritance first we call the save method in the base class,
-           //it will take care of adding all information to the application table.
             base.Mode = (clsApplication.enMode) Mode;
-          if (!base.Save()) 
+            if (!base.Save()) 
                 return false ;
 
-
-          //After we save the main application now we save the sub application.
             switch (Mode)
             {
                 case enMode.AddNew:
                     if (_AddNewLocalDrivingLicenseApplication())
                     {
-
                         Mode = enMode.Update;
                         return true;
                     }
@@ -178,12 +146,12 @@ namespace DVLD_Buisness
         {
             bool IsLocalDrivingApplicationDeleted = false;
             bool IsBaseApplicationDeleted = false;
-            //First we delete the Local Driving License Application
+
             IsLocalDrivingApplicationDeleted = clsLocalDrivingLicenseApplicationData.DeleteLocalDrivingLicenseApplication(this.LocalDrivingLicenseApplicationID);
            
             if (!IsLocalDrivingApplicationDeleted)
                 return false;
-            //Then we delete the base Application
+
             IsBaseApplicationDeleted = base.Delete();
             return IsBaseApplicationDeleted;
 
@@ -205,16 +173,12 @@ namespace DVLD_Buisness
                     return true;
 
                 case clsTestType.enTestType.WrittenTest:
-                    //Written Test, you cannot sechdule it before person passes the vision test.
-                    //we check if pass visiontest 1.
-
+                    //cannot sechdule it before person passing the vision test.
                     return this.DoesPassTestType(clsTestType.enTestType.VisionTest);
                    
-
                 case clsTestType.enTestType.StreetTest:
 
-                    //Street Test, you cannot sechdule it before person passes the written test.
-                    //we check if pass Written 2.
+                    // cannot sechdule it before passesing the written test.
                     return this.DoesPassTestType(clsTestType.enTestType.WrittenTest);
 
                 default: 
@@ -291,12 +255,6 @@ namespace DVLD_Buisness
              return clsTest.PassedAllTests(this.LocalDrivingLicenseApplicationID);
         }
 
-        public static bool PassedAllTests(int LocalDrivingLicenseApplicationID)
-        {
-            //if total passed test less than 3 it will return false otherwise will return true
-            return clsTest.PassedAllTests (LocalDrivingLicenseApplicationID) ;
-        }
-        
         public int IssueLicenseForTheFirtTime(string Notes, int CreatedByUserID)
         {
             int DriverID = -1;
@@ -305,25 +263,19 @@ namespace DVLD_Buisness
 
             if (Driver == null)
             {
-                //we check if the driver already there for this person.
+                // check if the driver already exist for this person.
                 Driver = new clsDriver();
                
                 Driver.PersonID= this.ApplicantPersonID;
                 Driver.CreatedByUserID= CreatedByUserID;
                 if (Driver.Save())
-                {
                     DriverID= Driver.DriverID;
-                }
                 else
-                {
                     return -1;
-                }
             }
             else
-            {
                 DriverID= Driver.DriverID;
-            }
-            //now we diver is there, so we add new licesnse
+         
             
             clsLicense License= new clsLicense();
             License.ApplicationID = this.ApplicationID;
@@ -339,7 +291,7 @@ namespace DVLD_Buisness
 
             if (License.Save())
             {
-                //now we should set the application status to complete.
+  
                 this.SetComplete();
 
                 return License.LicenseID;
@@ -355,7 +307,7 @@ namespace DVLD_Buisness
         }
 
         public int GetActiveLicenseID()
-        {//this will get the license id that belongs to this application
+        {
             return  clsLicense.GetActiveLicenseIDByPersonID(this.ApplicantPersonID, this.LicenseClassID);
         }
     }

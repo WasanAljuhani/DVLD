@@ -14,8 +14,7 @@ namespace DVLD_DataAccess
     public class clsApplicationTypeData
     {
 
-        public static bool GetApplicationTypeInfoByID(int ApplicationTypeID, 
-            ref string ApplicationTypeTitle, ref float ApplicationFees)
+        public static bool GetApplicationTypeInfoByID(int ApplicationTypeID, ref string ApplicationTypeTitle, ref float ApplicationFees)
             {
                 bool isFound = false;
 
@@ -119,9 +118,8 @@ namespace DVLD_DataAccess
                 object result = command.ExecuteScalar();
 
                 if (result != null && int.TryParse(result.ToString(), out int insertedID))
-                {
                     ApplicationTypeID = insertedID;
-                }
+
             }
 
             catch (Exception ex)

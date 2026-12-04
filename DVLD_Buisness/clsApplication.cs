@@ -9,8 +9,7 @@ namespace DVLD_Buisness
     {
         public enum enMode { AddNew = 0, Update = 1 } ;
         public enum enApplicationType { NewDrivingLicense = 1, RenewDrivingLicense = 2, ReplaceLostDrivingLicense=3,
-            ReplaceDamagedDrivingLicense=4, ReleaseDetainedDrivingLicsense=5, NewInternationalLicense=6,RetakeTest=7
-        };
+         ReplaceDamagedDrivingLicense=4, ReleaseDetainedDrivingLicsense=5, NewInternationalLicense=6,RetakeTest=7 };
 
         public enMode Mode = enMode.AddNew;
         public enum enApplicationStatus { New=1, Cancelled=2,Completed=3};
@@ -69,11 +68,8 @@ namespace DVLD_Buisness
 
         }
 
-        private clsApplication(int ApplicationID, int ApplicantPersonID, 
-            DateTime ApplicationDate, int ApplicationTypeID,
-             enApplicationStatus ApplicationStatus, DateTime LastStatusDate,
-             float PaidFees, int CreatedByUserID)
-
+        private clsApplication(int ApplicationID, int ApplicantPersonID, DateTime ApplicationDate, int ApplicationTypeID,
+          enApplicationStatus ApplicationStatus, DateTime LastStatusDate,float PaidFees, int CreatedByUserID)
         {
             this.ApplicationID = ApplicationID;
             this.ApplicantPersonID = ApplicantPersonID;
@@ -90,24 +86,16 @@ namespace DVLD_Buisness
 
         private bool _AddNewApplication()
         {
-            //call DataAccess Layer 
-
-            this.ApplicationID = clsApplicationData.AddNewApplication(
-                this.ApplicantPersonID, this.ApplicationDate,
-                this.ApplicationTypeID, (byte) this.ApplicationStatus,
-                this.LastStatusDate, this.PaidFees, this.CreatedByUserID);
+            this.ApplicationID = clsApplicationData.AddNewApplication(this.ApplicantPersonID, this.ApplicationDate, 
+            this.ApplicationTypeID, (byte) this.ApplicationStatus,this.LastStatusDate, this.PaidFees, this.CreatedByUserID);
 
             return (this.ApplicationID != -1);
         }
 
         private bool _UpdateApplication()
         {
-            //call DataAccess Layer 
-
             return clsApplicationData.UpdateApplication(this.ApplicationID, this.ApplicantPersonID, this.ApplicationDate,
-                this.ApplicationTypeID, (byte) this.ApplicationStatus,
-                this.LastStatusDate, this.PaidFees, this.CreatedByUserID);
-           
+                this.ApplicationTypeID, (byte) this.ApplicationStatus, this.LastStatusDate, this.PaidFees, this.CreatedByUserID);        
         }
 
         public  static clsApplication FindBaseApplication(int ApplicationID)
@@ -117,20 +105,12 @@ namespace DVLD_Buisness
             byte ApplicationStatus =1; DateTime LastStatusDate= DateTime.Now;
             float PaidFees = 0  ;  int CreatedByUserID = -1;
 
-            bool IsFound = clsApplicationData.GetApplicationInfoByID 
-                                (
-                                    ApplicationID, ref  ApplicantPersonID, 
-                                    ref  ApplicationDate, ref  ApplicationTypeID,
-                                    ref   ApplicationStatus, ref  LastStatusDate,
-                                    ref  PaidFees, ref  CreatedByUserID
-                                );
+            bool IsFound = clsApplicationData.GetApplicationInfoByID(ApplicationID, ref ApplicantPersonID, ref ApplicationDate, 
+             ref ApplicationTypeID, ref ApplicationStatus, ref LastStatusDate, ref PaidFees, ref CreatedByUserID );
 
             if (IsFound)
-                //we return new object of that person with the right data
-                return new clsApplication(ApplicationID,  ApplicantPersonID,
-                                     ApplicationDate,  ApplicationTypeID,
-                                    (enApplicationStatus) ApplicationStatus,  LastStatusDate,
-                                     PaidFees,  CreatedByUserID);
+                return new clsApplication(ApplicationID,  ApplicantPersonID,ApplicationDate,  ApplicationTypeID,
+                          (enApplicationStatus) ApplicationStatus,  LastStatusDate, PaidFees,  CreatedByUserID);
             else
                 return null;
         }

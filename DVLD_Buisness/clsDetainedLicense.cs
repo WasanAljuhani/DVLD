@@ -8,15 +8,11 @@ namespace DVLD_Buisness
 {
     public class clsDetainedLicense
     {
-
         public enum enMode { AddNew = 0, Update = 1 };
         public enMode Mode = enMode.AddNew;
-
-
         public int DetainID { set; get; }
         public int LicenseID { set; get; }
         public DateTime DetainDate { set; get; }
-
         public float  FineFees { set; get; }
         public int CreatedByUserID { set; get; }
         public clsUser CreatedByUserInfo { set; get; }
@@ -27,7 +23,6 @@ namespace DVLD_Buisness
         public int ReleaseApplicationID { set; get; }
        
         public clsDetainedLicense()
-
         {
             this.DetainID = -1;
             this.LicenseID = -1;
@@ -39,18 +34,11 @@ namespace DVLD_Buisness
             this.ReleasedByUserID = 0;
             this.ReleaseApplicationID = -1;
 
-
-
             Mode = enMode.AddNew;
-
         }
 
-        public clsDetainedLicense(int DetainID,
-            int LicenseID,  DateTime DetainDate,
-            float FineFees,  int CreatedByUserID,
-            bool IsReleased,  DateTime ReleaseDate,
-            int ReleasedByUserID,  int ReleaseApplicationID)
-
+        public clsDetainedLicense(int DetainID,int LicenseID,  DateTime DetainDate,float FineFees,  int CreatedByUserID,
+            bool IsReleased,  DateTime ReleaseDate,int ReleasedByUserID,  int ReleaseApplicationID)
         {
             this.DetainID = DetainID;
             this.LicenseID = LicenseID;
@@ -68,8 +56,6 @@ namespace DVLD_Buisness
 
         private bool _AddNewDetainedLicense()
         {
-            //call DataAccess Layer 
-
             this.DetainID = clsDetainedLicenseData.AddNewDetainedLicense( 
                 this.LicenseID,this.DetainDate,this.FineFees,this.CreatedByUserID);
             
@@ -78,8 +64,6 @@ namespace DVLD_Buisness
 
         private bool _UpdateDetainedLicense()
         {
-            //call DataAccess Layer 
-
             return clsDetainedLicenseData.UpdateDetainedLicense(
                 this.DetainID,this.LicenseID,this.DetainDate,this.FineFees,this.CreatedByUserID);
         }
@@ -91,17 +75,11 @@ namespace DVLD_Buisness
             bool IsReleased = false; DateTime ReleaseDate = DateTime.MaxValue;
             int ReleasedByUserID = -1; int ReleaseApplicationID = -1;
 
-            if (clsDetainedLicenseData.GetDetainedLicenseInfoByID(DetainID,
-            ref LicenseID, ref DetainDate,
-            ref FineFees, ref CreatedByUserID,
-            ref IsReleased, ref ReleaseDate,
-            ref ReleasedByUserID, ref ReleaseApplicationID))
+            if (clsDetainedLicenseData.GetDetainedLicenseInfoByID(DetainID, ref LicenseID, ref DetainDate, ref FineFees, 
+                ref CreatedByUserID, ref IsReleased, ref ReleaseDate, ref ReleasedByUserID, ref ReleaseApplicationID))
 
-                return new clsDetainedLicense(DetainID,
-                     LicenseID,  DetainDate,
-                     FineFees,  CreatedByUserID,
-                     IsReleased,  ReleaseDate,
-                     ReleasedByUserID,  ReleaseApplicationID);
+                return new clsDetainedLicense(DetainID, LicenseID, DetainDate, FineFees, CreatedByUserID,
+                     IsReleased,  ReleaseDate, ReleasedByUserID, ReleaseApplicationID);
             else
                 return null;
 
@@ -110,7 +88,6 @@ namespace DVLD_Buisness
         public static DataTable GetAllDetainedLicenses()
         {
             return clsDetainedLicenseData.GetAllDetainedLicenses();
-
         }
 
         public static clsDetainedLicense FindByLicenseID(int LicenseID)
@@ -120,17 +97,11 @@ namespace DVLD_Buisness
             bool IsReleased = false; DateTime ReleaseDate = DateTime.MaxValue;
             int ReleasedByUserID = -1; int ReleaseApplicationID = -1;
 
-            if (clsDetainedLicenseData.GetDetainedLicenseInfoByLicenseID(LicenseID,
-            ref DetainID, ref DetainDate,
-            ref FineFees, ref CreatedByUserID,
-            ref IsReleased, ref ReleaseDate,
-            ref ReleasedByUserID, ref ReleaseApplicationID))
+            if (clsDetainedLicenseData.GetDetainedLicenseInfoByLicenseID(LicenseID, ref DetainID, ref DetainDate, 
+            ref FineFees, ref CreatedByUserID, ref IsReleased, ref ReleaseDate, ref ReleasedByUserID, ref ReleaseApplicationID))
 
-                return new clsDetainedLicense(DetainID,
-                     LicenseID, DetainDate,
-                     FineFees, CreatedByUserID,
-                     IsReleased, ReleaseDate,
-                     ReleasedByUserID, ReleaseApplicationID);
+                return new clsDetainedLicense(DetainID,LicenseID, DetainDate, FineFees, CreatedByUserID, IsReleased, 
+                    ReleaseDate, ReleasedByUserID, ReleaseApplicationID);
             else
                 return null;
 
@@ -168,8 +139,7 @@ namespace DVLD_Buisness
 
         public bool ReleaseDetainedLicense(int ReleasedByUserID, int ReleaseApplicationID)
         {
-            return clsDetainedLicenseData.ReleaseDetainedLicense(this.DetainID,
-                   ReleasedByUserID, ReleaseApplicationID);
+            return clsDetainedLicenseData.ReleaseDetainedLicense(this.DetainID, ReleasedByUserID, ReleaseApplicationID);
         }
     }
 }

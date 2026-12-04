@@ -31,8 +31,7 @@ namespace DVLD_Buisness
 
         }
 
-        public clsTest(int TestID,int TestAppointmentID,
-            bool TestResult, string Notes, int CreatedByUserID)
+        public clsTest(int TestID,int TestAppointmentID, bool TestResult, string Notes, int CreatedByUserID)
 
         {
             this.TestID = TestID;
@@ -47,21 +46,14 @@ namespace DVLD_Buisness
 
         private bool _AddNewTest()
         {
-            //call DataAccess Layer 
-
-            this.TestID = clsTestData.AddNewTest(this.TestAppointmentID,
-                this.TestResult,this.Notes,this.CreatedByUserID);
+            this.TestID = clsTestData.AddNewTest(this.TestAppointmentID, this.TestResult,this.Notes,this.CreatedByUserID);
               
-
             return (this.TestID != -1);
         }
 
         private bool _UpdateTest()
         {
-            //call DataAccess Layer 
-
-            return clsTestData.UpdateTest(this.TestID, this.TestAppointmentID,
-                this.TestResult, this.Notes, this.CreatedByUserID);
+            return clsTestData.UpdateTest(this.TestID, this.TestAppointmentID, this.TestResult, this.Notes, this.CreatedByUserID);
         }
 
         public static clsTest Find(int TestID)
@@ -69,33 +61,24 @@ namespace DVLD_Buisness
             int TestAppointmentID = -1;
             bool TestResult = false; string Notes = "";int CreatedByUserID = -1;
 
-            if (clsTestData.GetTestInfoByID( TestID,
-            ref  TestAppointmentID, ref  TestResult,
-            ref  Notes, ref  CreatedByUserID))
+            if (clsTestData.GetTestInfoByID( TestID, ref TestAppointmentID, ref TestResult, ref Notes, ref CreatedByUserID))
 
-                return new clsTest(TestID,
-                        TestAppointmentID,  TestResult,
-                        Notes,  CreatedByUserID);
+                return new clsTest(TestID, TestAppointmentID, TestResult, Notes, CreatedByUserID);
             else
                 return null;
 
         }
 
-        public static clsTest FindLastTestPerPersonAndLicenseClass
-            (int PersonID, int LicenseClassID, clsTestType.enTestType TestTypeID)
+        public static clsTest FindLastTestPerPersonAndLicenseClass (int PersonID, int LicenseClassID, clsTestType.enTestType TestTypeID)
         {
             int TestID = -1;
             int TestAppointmentID = -1;
             bool TestResult = false; string Notes = ""; int CreatedByUserID = -1;
 
-            if (clsTestData.GetLastTestByPersonAndTestTypeAndLicenseClass
-                (PersonID,LicenseClassID,(int) TestTypeID, ref TestID,
-            ref TestAppointmentID, ref TestResult,
-            ref Notes, ref CreatedByUserID))
+            if (clsTestData.GetLastTestByPersonAndTestTypeAndLicenseClass (PersonID,LicenseClassID,(int) TestTypeID, 
+                ref TestID,ref TestAppointmentID, ref TestResult, ref Notes, ref CreatedByUserID))
 
-                return new clsTest(TestID,
-                        TestAppointmentID, TestResult,
-                        Notes, CreatedByUserID);
+                return new clsTest(TestID, TestAppointmentID, TestResult, Notes, CreatedByUserID);
             else
                 return null;
 

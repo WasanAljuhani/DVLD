@@ -8,10 +8,9 @@ namespace DVLD_DataAccess
     public class clsPersonData
     {
        
-        public static bool GetPersonInfoByID(int PersonID, ref string FirstName, ref string SecondName,
-          ref string ThirdName, ref string LastName, ref string NationalNo, ref DateTime DateOfBirth,
-           ref short Gender,ref string Address,  ref string Phone, ref string Email,
-           ref int NationalityCountryID, ref string ImagePath)
+        public static bool GetPersonInfoByID(int PersonID, ref string FirstName, ref string SecondName, ref string ThirdName, 
+        ref string LastName, ref string NationalNo, ref DateTime DateOfBirth, ref short Gender,ref string Address,  ref string Phone, 
+        ref string Email, ref int NationalityCountryID, ref string ImagePath)
         {
             bool isFound = false;
 
@@ -30,21 +29,15 @@ namespace DVLD_DataAccess
 
                 if (reader.Read())
                 {
-                    // The record was found
                     isFound = true;
 
                     FirstName = (string)reader["FirstName"];
                     SecondName = (string)reader["SecondName"];
 
-                    //ThirdName: allows null in database so we should handle null
                     if (reader["ThirdName"] != DBNull.Value)
-                    {
                         ThirdName = (string)reader["ThirdName"];
-                    }
                     else
-                    {
                         ThirdName = "";
-                    }
 
                     LastName = (string)reader["LastName"];
                     NationalNo = (string)reader["NationalNo"];
@@ -53,43 +46,28 @@ namespace DVLD_DataAccess
                     Address = (string)reader["Address"];
                     Phone = (string)reader["Phone"];
 
-
-                    //Email: allows null in database so we should handle null
                     if (reader["Email"] != DBNull.Value)
-                    {
                         Email = (string)reader["Email"];
-                    }
                     else
-                    {
                         Email = "";
-                    }
 
                     NationalityCountryID = (int)reader["NationalityCountryID"];
 
-                    //ImagePath: allows null in database so we should handle null
                     if (reader["ImagePath"] != DBNull.Value)
-                    {
                         ImagePath = (string)reader["ImagePath"];
-                    }
                     else
-                    {
                         ImagePath = "";
-                    }
 
                 }
+
                 else
-                {
-                    // The record was not found
                     isFound = false;
-                }
 
                 reader.Close();
             }
             catch (Exception ex)
-        {
-            DVLD_DataAccess.clsEventLogger.LogError(ex);
-                //Console.WriteLine("Error: " + ex.Message);
-                
+            {
+                DVLD_DataAccess.clsEventLogger.LogError(ex); 
                 isFound = false;
             }
             finally
@@ -102,9 +80,8 @@ namespace DVLD_DataAccess
 
 
         public static bool GetPersonInfoByNationalNo(string NationalNo, ref int PersonID, ref string FirstName, ref string SecondName,
-        ref string ThirdName, ref string LastName,   ref DateTime DateOfBirth,
-         ref short Gender,ref string Address, ref string Phone, ref string Email,
-         ref int NationalityCountryID, ref string ImagePath)
+        ref string ThirdName, ref string LastName,   ref DateTime DateOfBirth, ref short Gender,ref string Address, ref string Phone, 
+        ref string Email, ref int NationalityCountryID, ref string ImagePath)
         {
             bool isFound = false;
 
@@ -123,22 +100,16 @@ namespace DVLD_DataAccess
 
                 if (reader.Read())
                 {
-                    // The record was found
                     isFound = true;
 
                     PersonID = (int)reader["PersonID"];
                     FirstName = (string)reader["FirstName"];
                     SecondName = (string)reader["SecondName"];
 
-                    //ThirdName: allows null in database so we should handle null
                     if (reader["ThirdName"] != DBNull.Value)
-                    {
                         ThirdName = (string)reader["ThirdName"];
-                    }
                     else
-                    {
                         ThirdName = "";
-                    }
 
                     LastName = (string)reader["LastName"];
                     DateOfBirth = (DateTime)reader["DateOfBirth"];
@@ -146,43 +117,27 @@ namespace DVLD_DataAccess
                     Address = (string)reader["Address"];
                     Phone = (string)reader["Phone"];
 
-                    //Email: allows null in database so we should handle null
                     if (reader["Email"] != DBNull.Value)
-                    {
                         Email = (string)reader["Email"];
-                    }
                     else
-                    {
                         Email = "";
-                    }
 
                     NationalityCountryID = (int)reader["NationalityCountryID"];
 
-                    //ImagePath: allows null in database so we should handle null
                     if (reader["ImagePath"] != DBNull.Value)
-                    {
                         ImagePath = (string)reader["ImagePath"];
-                    }
                     else
-                    {
                         ImagePath = "";
-                    }
+                }
 
-                }
                 else
-                {
-                    // The record was not found
                     isFound = false;
-                }
 
                 reader.Close();
-
-
             }
             catch (Exception ex)
-        {
-            DVLD_DataAccess.clsEventLogger.LogError(ex);
-                //Console.WriteLine("Error: " + ex.Message);
+            {
+                DVLD_DataAccess.clsEventLogger.LogError(ex);
                 isFound = false;
             }
             finally
@@ -195,12 +150,9 @@ namespace DVLD_DataAccess
 
 
 
-        public static int AddNewPerson( string FirstName,  string SecondName,
-           string ThirdName,  string LastName,  string NationalNo,  DateTime DateOfBirth,
-           short Gender, string Address,  string Phone,  string Email,
-            int NationalityCountryID,  string ImagePath)
+        public static int AddNewPerson( string FirstName,  string SecondName, string ThirdName,  string LastName,  string NationalNo,
+        DateTime DateOfBirth, short Gender, string Address,  string Phone,  string Email,int NationalityCountryID, string ImagePath)
         {
-            //this function will return the new person id if succeeded and -1 if not.
             int PersonID = -1;
 
             SqlConnection connection = new SqlConnection(clsDataAccessSettings.ConnectionString);
@@ -247,16 +199,12 @@ namespace DVLD_DataAccess
                 object result = command.ExecuteScalar();
 
                 if (result != null && int.TryParse(result.ToString(), out int insertedID))
-                {
                     PersonID = insertedID;
-                }
             }
 
             catch (Exception ex)
-        {
-            DVLD_DataAccess.clsEventLogger.LogError(ex);
-                //Console.WriteLine("Error: " + ex.Message);
-
+            {
+                DVLD_DataAccess.clsEventLogger.LogError(ex);
             }
 
             finally
@@ -267,31 +215,16 @@ namespace DVLD_DataAccess
             return PersonID;
         }
 
-
-
-        public static bool UpdatePerson(int PersonID,  string FirstName, string SecondName,
-           string ThirdName, string LastName, string NationalNo, DateTime DateOfBirth,
-           short Gender, string Address, string Phone, string Email,
-            int NationalityCountryID, string ImagePath)
+        public static bool UpdatePerson(int PersonID,  string FirstName, string SecondName, string ThirdName, string LastName, 
+        string NationalNo, DateTime DateOfBirth, short Gender, string Address, string Phone, string Email,int NationalityCountryID, string ImagePath)
         {
 
             int rowsAffected = 0;
             SqlConnection connection = new SqlConnection(clsDataAccessSettings.ConnectionString);
 
-            string query = @"Update  People  
-                            set FirstName = @FirstName,
-                                SecondName = @SecondName,
-                                ThirdName = @ThirdName,
-                                LastName = @LastName, 
-                                NationalNo = @NationalNo,
-                                DateOfBirth = @DateOfBirth,
-                                Gender=@Gender,
-                                Address = @Address,  
-                                Phone = @Phone,
-                                Email = @Email, 
-                                NationalityCountryID = @NationalityCountryID,
-                                ImagePath =@ImagePath
-                                where PersonID = @PersonID";
+            string query = @"Update People set FirstName= @FirstName, SecondName= @SecondName, ThirdName= @ThirdName, LastName= @LastName, 
+                           NationalNo= @NationalNo, DateOfBirth = @DateOfBirth, Gender=@Gender, Address= @Address, Phone = @Phone, 
+                           Email = @Email, NationalityCountryID = @NationalityCountryID, ImagePath =@ImagePath where PersonID = @PersonID";
 
             SqlCommand command = new SqlCommand(query, connection);
 
@@ -332,9 +265,8 @@ namespace DVLD_DataAccess
 
             }
             catch (Exception ex)
-        {
-            DVLD_DataAccess.clsEventLogger.LogError(ex);
-                //Console.WriteLine("Error: " + ex.Message);
+            {
+                DVLD_DataAccess.clsEventLogger.LogError(ex);
                 return false;
             }
 
@@ -358,18 +290,10 @@ namespace DVLD_DataAccess
 			  People.DateOfBirth, People.Gender,  
 				  CASE
                   WHEN People.Gender = 0 THEN 'Male'
-
                   ELSE 'Female'
-
                   END as GenderCaption ,
-			  People.Address, People.Phone, People.Email, 
-              People.NationalityCountryID, Countries.CountryName, People.ImagePath
-              FROM            People INNER JOIN
-                         Countries ON People.NationalityCountryID = Countries.CountryID
-                ORDER BY People.FirstName";
-
-
-
+			  People.Address, People.Phone, People.Email, People.NationalityCountryID, Countries.CountryName, People.ImagePath
+              FROM People INNER JOIN Countries ON People.NationalityCountryID = Countries.CountryID  ORDER BY People.FirstName";
 
             SqlCommand command = new SqlCommand(query, connection);
 
@@ -380,20 +304,14 @@ namespace DVLD_DataAccess
                 SqlDataReader reader = command.ExecuteReader();
 
                 if (reader.HasRows)
-
-                {
                     dt.Load(reader);
-                }
 
                 reader.Close();
-
-
             }
 
             catch (Exception ex)
-        {
-            DVLD_DataAccess.clsEventLogger.LogError(ex);
-                // Console.WriteLine("Error: " + ex.Message);
+            {
+                DVLD_DataAccess.clsEventLogger.LogError(ex);
             }
             finally
             {
@@ -411,8 +329,7 @@ namespace DVLD_DataAccess
 
             SqlConnection connection = new SqlConnection(clsDataAccessSettings.ConnectionString);
 
-            string query = @"Delete People 
-                                where PersonID = @PersonID";
+            string query = @"Delete People where PersonID = @PersonID";
 
             SqlCommand command = new SqlCommand(query, connection);
 
@@ -421,20 +338,15 @@ namespace DVLD_DataAccess
             try
             {
                 connection.Open();
-
                 rowsAffected = command.ExecuteNonQuery();
-
             }
             catch (Exception ex)
-        {
-            DVLD_DataAccess.clsEventLogger.LogError(ex);
-                // Console.WriteLine("Error: " + ex.Message);
+            {
+                DVLD_DataAccess.clsEventLogger.LogError(ex);
             }
             finally
             {
-
                 connection.Close();
-
             }
 
             return (rowsAffected > 0);
@@ -457,15 +369,12 @@ namespace DVLD_DataAccess
             {
                 connection.Open();
                 SqlDataReader reader = command.ExecuteReader();
-
                 isFound = reader.HasRows;
-
                 reader.Close();
             }
             catch (Exception ex)
-        {
-            DVLD_DataAccess.clsEventLogger.LogError(ex);
-                //Console.WriteLine("Error: " + ex.Message);
+            {
+                DVLD_DataAccess.clsEventLogger.LogError(ex);
                 isFound = false;
             }
             finally
@@ -492,15 +401,12 @@ namespace DVLD_DataAccess
             {
                 connection.Open();
                 SqlDataReader reader = command.ExecuteReader();
-
                 isFound = reader.HasRows;
-
                 reader.Close();
             }
             catch (Exception ex)
-        {
-            DVLD_DataAccess.clsEventLogger.LogError(ex);
-                //Console.WriteLine("Error: " + ex.Message);
+            {
+                DVLD_DataAccess.clsEventLogger.LogError(ex);
                 isFound = false;
             }
             finally

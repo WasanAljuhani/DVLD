@@ -7,10 +7,8 @@ namespace DVLD_Buisness
 {
     public class clsLicenseClass
     {
-
         public enum enMode { AddNew = 0, Update = 1 };
         public enMode Mode = enMode.AddNew;
-
         public int LicenseClassID { set; get; }
         public string ClassName { set; get; }
         public string ClassDescription { set; get; }
@@ -19,7 +17,6 @@ namespace DVLD_Buisness
         public float ClassFees { set; get; }
 
         public clsLicenseClass()
-
         {
             this.LicenseClassID = -1;
             this.ClassName = "";
@@ -32,10 +29,7 @@ namespace DVLD_Buisness
 
         }
 
-        public clsLicenseClass(int LicenseClassID, string ClassName,
-            string ClassDescription,
-            byte MinimumAllowedAge, byte DefaultValidityLength, float ClassFees)
-
+        public clsLicenseClass(int LicenseClassID, string ClassName, string ClassDescription, byte MinimumAllowedAge, byte DefaultValidityLength, float ClassFees)
         {
             this.LicenseClassID = LicenseClassID;
             this.ClassName = ClassName;
@@ -48,21 +42,14 @@ namespace DVLD_Buisness
 
         private bool _AddNewLicenseClass()
         {
-            //call DataAccess Layer 
-
-            this.LicenseClassID = clsLicenseClassData.AddNewLicenseClass(this.ClassName,this.ClassDescription,
-                this.MinimumAllowedAge,this.DefaultValidityLength,this.ClassFees);
+            this.LicenseClassID = clsLicenseClassData.AddNewLicenseClass(this.ClassName,this.ClassDescription,this.MinimumAllowedAge,this.DefaultValidityLength,this.ClassFees);
               
-
             return (this.LicenseClassID != -1);
         }
 
         private bool _UpdateLicenseClass()
         {
-            //call DataAccess Layer 
-
-            return clsLicenseClassData.UpdateLicenseClass(this.LicenseClassID, this.ClassName, this.ClassDescription,
-                this.MinimumAllowedAge, this.DefaultValidityLength, this.ClassFees);
+            return clsLicenseClassData.UpdateLicenseClass(this.LicenseClassID, this.ClassName, this.ClassDescription,this.MinimumAllowedAge, this.DefaultValidityLength, this.ClassFees);
         }
 
         public static clsLicenseClass Find(int LicenseClassID)
@@ -70,9 +57,7 @@ namespace DVLD_Buisness
             string ClassName = ""; string ClassDescription = "";
             byte MinimumAllowedAge = 18; byte DefaultValidityLength = 10; float ClassFees = 0;
 
-            if (clsLicenseClassData.GetLicenseClassInfoByID(LicenseClassID, ref ClassName, ref ClassDescription,
-                    ref  MinimumAllowedAge,  ref DefaultValidityLength, ref ClassFees))
-
+            if (clsLicenseClassData.GetLicenseClassInfoByID(LicenseClassID, ref ClassName, ref ClassDescription, ref  MinimumAllowedAge,  ref DefaultValidityLength, ref ClassFees))
                 return new clsLicenseClass(LicenseClassID,ClassName ,ClassDescription,
                     MinimumAllowedAge,DefaultValidityLength,ClassFees);
             else

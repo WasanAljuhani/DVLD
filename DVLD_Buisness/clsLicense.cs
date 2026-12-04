@@ -12,7 +12,6 @@ namespace DVLD_Buisness
 
         public enum enMode { AddNew = 0, Update = 1 };
         public enMode Mode = enMode.AddNew;
-
         public enum enIssueReason { FirstTime = 1, Renew = 2, DamagedReplacement = 3, LostReplacement = 4 };
 
         public clsDriver DriverInfo;
@@ -59,10 +58,8 @@ namespace DVLD_Buisness
 
         }
 
-        public clsLicense(int LicenseID,int ApplicationID, int DriverID, int LicenseClass,
-            DateTime IssueDate, DateTime ExpirationDate, string Notes,
-            float PaidFees, bool IsActive,enIssueReason IssueReason, int CreatedByUserID)
-
+        public clsLicense(int LicenseID,int ApplicationID, int DriverID, int LicenseClass,DateTime IssueDate, 
+        DateTime ExpirationDate, string Notes, float PaidFees, bool IsActive,enIssueReason IssueReason, int CreatedByUserID)
         {
             this.LicenseID = LicenseID;
             this.ApplicationID = ApplicationID;
@@ -85,11 +82,8 @@ namespace DVLD_Buisness
 
         private bool _AddNewLicense()
         {
-            //call DataAccess Layer 
-
-            this.LicenseID = clsLicenseData.AddNewLicense(this.ApplicationID, this.DriverID, this.LicenseClass,
-               this.IssueDate, this.ExpirationDate, this.Notes, this.PaidFees,
-               this.IsActive,(byte) this.IssueReason, this.CreatedByUserID);
+            this.LicenseID = clsLicenseData.AddNewLicense(this.ApplicationID, this.DriverID, this.LicenseClass, this.IssueDate, 
+             this.ExpirationDate, this.Notes, this.PaidFees, this.IsActive,(byte) this.IssueReason, this.CreatedByUserID);
 
 
             return (this.LicenseID != -1);
@@ -97,11 +91,9 @@ namespace DVLD_Buisness
 
         private bool _UpdateLicense()
         {
-            //call DataAccess Layer 
-
+  
             return clsLicenseData.UpdateLicense(this.ApplicationID, this.LicenseID, this.DriverID, this.LicenseClass,
-               this.IssueDate, this.ExpirationDate, this.Notes, this.PaidFees,
-               this.IsActive,(byte) this.IssueReason, this.CreatedByUserID);
+               this.IssueDate, this.ExpirationDate, this.Notes, this.PaidFees,this.IsActive,(byte) this.IssueReason, this.CreatedByUserID);
         }
 
         public static clsLicense Find(int LicenseID)
@@ -111,13 +103,11 @@ namespace DVLD_Buisness
             string Notes = "";
             float PaidFees = 0; bool IsActive = true; int CreatedByUserID = 1;
             byte IssueReason = 1;
-            if (clsLicenseData.GetLicenseInfoByID(LicenseID,ref ApplicationID, ref DriverID, ref LicenseClass,
-            ref IssueDate, ref ExpirationDate, ref Notes,
-            ref PaidFees, ref IsActive,ref IssueReason, ref CreatedByUserID))
+            if (clsLicenseData.GetLicenseInfoByID(LicenseID,ref ApplicationID, ref DriverID, ref LicenseClass,ref IssueDate, 
+            ref ExpirationDate, ref Notes,ref PaidFees, ref IsActive,ref IssueReason, ref CreatedByUserID))
 
-                return new clsLicense(LicenseID,ApplicationID, DriverID, LicenseClass,
-                                     IssueDate, ExpirationDate, Notes,
-                                     PaidFees, IsActive,(enIssueReason) IssueReason, CreatedByUserID);
+                return new clsLicense(LicenseID,ApplicationID, DriverID, LicenseClass,IssueDate, ExpirationDate, Notes,
+                    PaidFees, IsActive,(enIssueReason) IssueReason, CreatedByUserID);
             else
                 return null;
 
@@ -209,11 +199,8 @@ namespace DVLD_Buisness
             detainedLicense.FineFees = Convert.ToSingle(FineFees);
             detainedLicense.CreatedByUserID = CreatedByUserID;
 
-            if (!detainedLicense.Save())
-            {
-               
+            if (!detainedLicense.Save())    
                 return -1;
-            }
 
             return detainedLicense.DetainID;
 
@@ -221,8 +208,6 @@ namespace DVLD_Buisness
 
         public bool ReleaseDetainedLicense(int ReleasedByUserID,ref int ApplicationID)
         {
-
-            //First Create Applicaiton 
             clsApplication Application = new clsApplication();
 
             Application.ApplicantPersonID = this.DriverInfo.PersonID;
@@ -241,15 +226,12 @@ namespace DVLD_Buisness
 
             ApplicationID = Application.ApplicationID;
 
-
             return this.DetainedInfo.ReleaseDetainedLicense(ReleasedByUserID, Application.ApplicationID);
 
         }
 
         public clsLicense RenewLicense(string Notes, int CreatedByUserID)
         {
-
-            //First Create Applicaiton 
             clsApplication Application = new clsApplication();
 
             Application.ApplicantPersonID = this.DriverInfo.PersonID;
@@ -261,9 +243,8 @@ namespace DVLD_Buisness
             Application.CreatedByUserID = CreatedByUserID;
 
             if (!Application.Save())
-            {
-                return null;
-            }
+               return null;
+            
 
             clsLicense NewLicense = new clsLicense();
 
@@ -283,11 +264,8 @@ namespace DVLD_Buisness
 
 
             if (!NewLicense.Save())
-            {
                 return null;
-            }
 
-            //we need to deactivate the old License.
             DeactivateCurrentLicense();
 
             return NewLicense;    
@@ -295,17 +273,13 @@ namespace DVLD_Buisness
 
         public clsLicense Replace(enIssueReason IssueReason, int CreatedByUserID)
         {
-
-
-            //First Create Applicaiton 
             clsApplication Application = new clsApplication();
 
             Application.ApplicantPersonID = this.DriverInfo.PersonID;
             Application.ApplicationDate = DateTime.Now;
 
             Application.ApplicationTypeID = (IssueReason == enIssueReason.DamagedReplacement) ? 
-                (int)clsApplication.enApplicationType.ReplaceDamagedDrivingLicense : 
-                (int)clsApplication.enApplicationType.ReplaceLostDrivingLicense; 
+            (int)clsApplication.enApplicationType.ReplaceDamagedDrivingLicense :  (int)clsApplication.enApplicationType.ReplaceLostDrivingLicense; 
 
             Application.ApplicationStatus = clsApplication.enApplicationStatus.Completed;
             Application.LastStatusDate = DateTime.Now;
@@ -313,9 +287,7 @@ namespace DVLD_Buisness
             Application.CreatedByUserID = CreatedByUserID;
 
             if (!Application.Save())
-            {
                 return null;
-            }
 
             clsLicense NewLicense = new clsLicense();
 
@@ -333,11 +305,8 @@ namespace DVLD_Buisness
 
 
             if (!NewLicense.Save())
-            {
                 return null;
-            }
 
-            //we need to deactivate the old License.
             DeactivateCurrentLicense();
 
             return NewLicense;

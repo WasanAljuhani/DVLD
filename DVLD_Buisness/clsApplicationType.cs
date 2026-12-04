@@ -7,27 +7,22 @@ namespace DVLD_Buisness
 {
     public class clsApplicationType
     {
-
         public enum enMode { AddNew = 0, Update = 1 };
         public enMode Mode = enMode.AddNew;
-
 
         public int ID { set; get; }
         public string Title { set; get; }
         public float Fees { set; get; }
 
         public clsApplicationType()
-
         {
             this.ID = -1;
             this.Title = "";
             this.Fees = 0;
             Mode = enMode.AddNew;
-
         }
 
         public clsApplicationType(int ID, string ApplicationTypeTitel,float ApplicationTypeFees)
-
         {
             this.ID =  ID;
             this.Title = ApplicationTypeTitel;
@@ -37,18 +32,12 @@ namespace DVLD_Buisness
 
         private bool _AddNewApplicationType()
         {
-            //call DataAccess Layer 
-
             this.ID = clsApplicationTypeData.AddNewApplicationType( this.Title, this.Fees);
-              
-
             return (this.ID != -1);
         }
 
         private bool _UpdateApplicationType()
         {
-            //call DataAccess Layer 
-
             return clsApplicationTypeData.UpdateApplicationType(this.ID,this.Title,this.Fees);
         }
 

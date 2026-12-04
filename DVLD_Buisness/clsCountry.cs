@@ -6,20 +6,15 @@ namespace DVLD_Buisness
 {
     public class clsCountry
     {
-
         public int ID { set; get; }
         public string CountryName { set; get; }
-   
         public clsCountry()
-
         {
             this.ID = -1;
             this.CountryName = "";
-
         }
 
         private clsCountry(int ID, string CountryName)
-
         {
             this.ID = ID;
             this.CountryName = CountryName;
@@ -39,7 +34,6 @@ namespace DVLD_Buisness
 
         public static clsCountry Find(string CountryName)
         {
-
             int ID = -1;
            
             if (clsCountryData.GetCountryInfoByName(CountryName, ref ID ))
@@ -47,13 +41,11 @@ namespace DVLD_Buisness
                 return new clsCountry(ID, CountryName);
             else
                 return null;
-
         }
 
         public static DataTable GetAllCountries()
         {
             return clsCountryData.GetAllCountries();
-
         }
 
     }

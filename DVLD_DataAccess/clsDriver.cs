@@ -1,4 +1,4 @@
-﻿using System;
+﻿ using System;
 using System.Collections.Generic;
 using System.Data.SqlClient;
 using System.Data;
@@ -14,8 +14,7 @@ namespace DVLD_DataAccess
     public class clsDriverData
     {
 
-        public static bool GetDriverInfoByDriverID(int DriverID, 
-            ref int PersonID,ref int CreatedByUserID,ref DateTime CreatedDate )
+        public static bool GetDriverInfoByDriverID(int DriverID, ref int PersonID,ref int CreatedByUserID,ref DateTime CreatedDate )
             {
                 bool isFound = false;
 
@@ -68,8 +67,7 @@ namespace DVLD_DataAccess
                 return isFound;
             }
 
-        public static bool GetDriverInfoByPersonID(int PersonID,ref int DriverID,
-            ref int CreatedByUserID,ref DateTime CreatedDate)
+        public static bool GetDriverInfoByPersonID(int PersonID,ref int DriverID, ref int CreatedByUserID,ref DateTime CreatedDate)
         {
             bool isFound = false;
 
@@ -89,7 +87,6 @@ namespace DVLD_DataAccess
                 if (reader.Read())
                 {
 
-                    // The record was found
                     isFound = true;
 
                     DriverID = (int)reader["DriverID"];
@@ -98,19 +95,15 @@ namespace DVLD_DataAccess
 
                 }
                 else
-                {
-                    // The record was not found
                     isFound = false;
-                }
 
                 reader.Close();
 
 
             }
             catch (Exception ex)
-        {
-            DVLD_DataAccess.clsEventLogger.LogError(ex);
-                //Console.WriteLine("Error: " + ex.Message);
+            {
+                DVLD_DataAccess.clsEventLogger.LogError(ex);
                 isFound = false;
             }
             finally
@@ -138,20 +131,15 @@ namespace DVLD_DataAccess
                     SqlDataReader reader = command.ExecuteReader();
 
                     if (reader.HasRows)
-
-                    {
                         dt.Load(reader);
-                    }
 
                     reader.Close();
-
 
                 }
 
                 catch (Exception ex)
-        {
-            DVLD_DataAccess.clsEventLogger.LogError(ex);
-                    // Console.WriteLine("Error: " + ex.Message);
+                {
+                    DVLD_DataAccess.clsEventLogger.LogError(ex);
                 }
                 finally
                 {
@@ -185,16 +173,12 @@ namespace DVLD_DataAccess
                 object result = command.ExecuteScalar();
 
                 if (result != null && int.TryParse(result.ToString(), out int insertedID))
-                {
                     DriverID = insertedID;
-                }
             }
 
             catch (Exception ex)
-        {
-            DVLD_DataAccess.clsEventLogger.LogError(ex);
-                //Console.WriteLine("Error: " + ex.Message);
-
+            {
+                DVLD_DataAccess.clsEventLogger.LogError(ex);
             }
 
             finally
@@ -213,10 +197,7 @@ namespace DVLD_DataAccess
             int rowsAffected = 0;
             SqlConnection connection = new SqlConnection(clsDataAccessSettings.ConnectionString);
             //we dont update the createddate for the driver.
-            string query = @"Update  Drivers  
-                            set PersonID = @PersonID,
-                                CreatedByUserID = @CreatedByUserID
-                                where DriverID = @DriverID";
+            string query = @"Update  Drivers set PersonID = @PersonID, CreatedByUserID = @CreatedByUserID where DriverID = @DriverID";
 
             SqlCommand command = new SqlCommand(query, connection);
 
@@ -231,9 +212,8 @@ namespace DVLD_DataAccess
 
             }
             catch (Exception ex)
-        {
-            DVLD_DataAccess.clsEventLogger.LogError(ex);
-                //Console.WriteLine("Error: " + ex.Message);
+            {
+                DVLD_DataAccess.clsEventLogger.LogError(ex);
                 return false;
             }
 

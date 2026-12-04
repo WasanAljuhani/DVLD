@@ -28,31 +28,20 @@ namespace DVLD_DataAccess
 
                 if (reader.Read())
                 {
-                    // The record was found
                     isFound = true;
-
                     PersonID = (int)reader["PersonID"];
                     UserName = (string)reader["UserName"];
                     Password = (string)reader["Password"];
-                    IsActive = (bool)reader["IsActive"];
-                    
-
+                    IsActive = (bool)reader["IsActive"];                
                 }
                 else
-                {
-                    // The record was not found
                     isFound = false;
-                }
 
                 reader.Close();
-
-
             }
             catch (Exception ex)
-        {
-            DVLD_DataAccess.clsEventLogger.LogError(ex);
-                //Console.WriteLine("Error: " + ex.Message);
-                
+            {
+                DVLD_DataAccess.clsEventLogger.LogError(ex);  
                 isFound = false;
             }
             finally
@@ -84,30 +73,22 @@ namespace DVLD_DataAccess
 
                 if (reader.Read())
                 {
-                    // The record was found
                     isFound = true;
 
                     UserID = (int)reader["UserID"];
                     UserName = (string)reader["UserName"];
                     Password = (string)reader["Password"];
                     IsActive = (bool)reader["IsActive"];
-
-
                 }
                 else
-                {
-                    // The record was not found
                     isFound = false;
-                }
 
                 reader.Close();
 
             }
             catch (Exception ex)
-        {
-            DVLD_DataAccess.clsEventLogger.LogError(ex);
-                //Console.WriteLine("Error: " + ex.Message);
-
+            {
+                DVLD_DataAccess.clsEventLogger.LogError(ex);
                 isFound = false;
             }
             finally
@@ -132,7 +113,6 @@ namespace DVLD_DataAccess
             command.Parameters.AddWithValue("@Username", UserName);
             command.Parameters.AddWithValue("@Password", Password);
 
-
             try
             {
                 connection.Open();
@@ -140,31 +120,21 @@ namespace DVLD_DataAccess
 
                 if (reader.Read())
                 {
-                    // The record was found
                     isFound = true;
                     UserID= (int)reader["UserID"];
                     PersonID = (int)reader["PersonID"];
                     UserName = (string)reader["UserName"];
                     Password = (string)reader["Password"];
                     IsActive = (bool)reader["IsActive"];
-
-
                 }
                 else
-                {
-                    // The record was not found
                     isFound = false;
-                }
 
                 reader.Close();
-
-
             }
             catch (Exception ex)
-        {
-            DVLD_DataAccess.clsEventLogger.LogError(ex);
-                //Console.WriteLine("Error: " + ex.Message);
-
+            {
+                DVLD_DataAccess.clsEventLogger.LogError(ex);
                 isFound = false;
             }
             finally
@@ -175,17 +145,14 @@ namespace DVLD_DataAccess
             return isFound;
         }
 
-        public static int AddNewUser(int PersonID,  string UserName,
-             string Password,  bool IsActive)
+        public static int AddNewUser(int PersonID,  string UserName, string Password,  bool IsActive)
         {
-            //this function will return the new person id if succeeded and -1 if not.
             int UserID = -1;
 
             SqlConnection connection = new SqlConnection(clsDataAccessSettings.ConnectionString);
 
             string query = @"INSERT INTO Users (PersonID,UserName,Password,IsActive)
-                             VALUES (@PersonID, @UserName,@Password,@IsActive);
-                             SELECT SCOPE_IDENTITY();";
+                             VALUES (@PersonID, @UserName,@Password,@IsActive); SELECT SCOPE_IDENTITY();";
 
             SqlCommand command = new SqlCommand(query, connection);
 
@@ -201,16 +168,12 @@ namespace DVLD_DataAccess
                 object result = command.ExecuteScalar();
 
                 if (result != null && int.TryParse(result.ToString(), out int insertedID))
-                {
                     UserID = insertedID;
-                }
             }
 
             catch (Exception ex)
-        {
-            DVLD_DataAccess.clsEventLogger.LogError(ex);
-                //Console.WriteLine("Error: " + ex.Message);
-
+            {
+                DVLD_DataAccess.clsEventLogger.LogError(ex);
             }
 
             finally
@@ -222,19 +185,14 @@ namespace DVLD_DataAccess
         }
 
 
-        public static bool UpdateUser(int UserID, int PersonID, string UserName,
-             string Password, bool IsActive)
+        public static bool UpdateUser(int UserID, int PersonID, string UserName, string Password, bool IsActive)
         {
 
             int rowsAffected = 0;
             SqlConnection connection = new SqlConnection(clsDataAccessSettings.ConnectionString);
 
-            string query = @"Update  Users  
-                            set PersonID = @PersonID,
-                                UserName = @UserName,
-                                Password = @Password,
-                                IsActive = @IsActive
-                                where UserID = @UserID";
+            string query = @"Update Users set PersonID=@PersonID, UserName=@UserName, Password=@Password, 
+                           IsActive=@IsActive where UserID = @UserID";
 
             SqlCommand command = new SqlCommand(query, connection);
 
@@ -244,17 +202,14 @@ namespace DVLD_DataAccess
             command.Parameters.AddWithValue("@IsActive", IsActive);
             command.Parameters.AddWithValue("@UserID", UserID);
 
-
             try
             {
                 connection.Open();
                 rowsAffected = command.ExecuteNonQuery();
-
             }
             catch (Exception ex)
-        {
-            DVLD_DataAccess.clsEventLogger.LogError(ex);
-                //Console.WriteLine("Error: " + ex.Message);
+            {
+                DVLD_DataAccess.clsEventLogger.LogError(ex);
                 return false;
             }
 
@@ -269,15 +224,12 @@ namespace DVLD_DataAccess
 
         public static DataTable GetAllUsers()
         {
-
             DataTable dt = new DataTable();
             SqlConnection connection = new SqlConnection(clsDataAccessSettings.ConnectionString);
 
             string query = @"SELECT  Users.UserID, Users.PersonID,
-                            FullName = People.FirstName + ' ' + People.SecondName + ' ' + ISNULL( People.ThirdName,'') +' ' + People.LastName,
-                             Users.UserName, Users.IsActive
-                             FROM  Users INNER JOIN
-                                    People ON Users.PersonID = People.PersonID";
+            FullName = People.FirstName + ' ' + People.SecondName + ' ' + ISNULL( People.ThirdName,'') +' ' + People.LastName,
+            Users.UserName, Users.IsActive FROM  Users INNER JOIN People ON Users.PersonID = People.PersonID";
 
             SqlCommand command = new SqlCommand(query, connection);
 
@@ -288,20 +240,14 @@ namespace DVLD_DataAccess
                 SqlDataReader reader = command.ExecuteReader();
 
                 if (reader.HasRows)
-
-                {
                     dt.Load(reader);
-                }
 
                 reader.Close();
-
-
             }
 
             catch (Exception ex)
-        {
-            DVLD_DataAccess.clsEventLogger.LogError(ex);
-                // Console.WriteLine("Error: " + ex.Message);
+            {
+                DVLD_DataAccess.clsEventLogger.LogError(ex);
             }
             finally
             {
@@ -319,8 +265,7 @@ namespace DVLD_DataAccess
 
             SqlConnection connection = new SqlConnection(clsDataAccessSettings.ConnectionString);
 
-            string query = @"Delete Users 
-                                where UserID = @UserID";
+            string query = @"Delete Users where UserID = @UserID";
 
             SqlCommand command = new SqlCommand(query, connection);
 
@@ -329,14 +274,11 @@ namespace DVLD_DataAccess
             try
             {
                 connection.Open();
-
                 rowsAffected = command.ExecuteNonQuery();
-
             }
             catch (Exception ex)
-        {
-            DVLD_DataAccess.clsEventLogger.LogError(ex);
-                // Console.WriteLine("Error: " + ex.Message);
+            {
+                DVLD_DataAccess.clsEventLogger.LogError(ex);
             }
             finally
             {
@@ -365,15 +307,12 @@ namespace DVLD_DataAccess
             {
                 connection.Open();
                 SqlDataReader reader = command.ExecuteReader();
-
                 isFound = reader.HasRows;
-
                 reader.Close();
             }
             catch (Exception ex)
-        {
-            DVLD_DataAccess.clsEventLogger.LogError(ex);
-                //Console.WriteLine("Error: " + ex.Message);
+            {
+                DVLD_DataAccess.clsEventLogger.LogError(ex);
                 isFound = false;
             }
             finally
@@ -406,9 +345,8 @@ namespace DVLD_DataAccess
                 reader.Close();
             }
             catch (Exception ex)
-        {
-            DVLD_DataAccess.clsEventLogger.LogError(ex);
-                //Console.WriteLine("Error: " + ex.Message);
+            {
+                DVLD_DataAccess.clsEventLogger.LogError(ex);
                 isFound = false;
             }
             finally
@@ -441,9 +379,8 @@ namespace DVLD_DataAccess
                 reader.Close();
             }
             catch (Exception ex)
-        {
-            DVLD_DataAccess.clsEventLogger.LogError(ex);
-                //Console.WriteLine("Error: " + ex.Message);
+            {
+                DVLD_DataAccess.clsEventLogger.LogError(ex);
                 isFound = false;
             }
             finally
@@ -460,9 +397,7 @@ namespace DVLD_DataAccess
             int rowsAffected = 0;
             SqlConnection connection = new SqlConnection(clsDataAccessSettings.ConnectionString);
 
-            string query = @"Update  Users  
-                            set Password = @Password
-                            where UserID = @UserID";
+            string query = @"Update  Users set Password = @Password where UserID = @UserID";
 
             SqlCommand command = new SqlCommand(query, connection);
 
@@ -472,12 +407,10 @@ namespace DVLD_DataAccess
             {
                 connection.Open();
                 rowsAffected = command.ExecuteNonQuery();
-
             }
             catch (Exception ex)
-        {
-            DVLD_DataAccess.clsEventLogger.LogError(ex);
-                //Console.WriteLine("Error: " + ex.Message);
+            {
+                DVLD_DataAccess.clsEventLogger.LogError(ex);
                 return false;
             }
 

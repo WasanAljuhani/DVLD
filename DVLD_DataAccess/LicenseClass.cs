@@ -14,9 +14,8 @@ namespace DVLD_DataAccess
     public class clsLicenseClassData
     {
 
-        public static bool GetLicenseClassInfoByID(int LicenseClassID, 
-            ref string ClassName, ref string ClassDescription, ref byte MinimumAllowedAge, 
-            ref byte DefaultValidityLength, ref float ClassFees)
+        public static bool GetLicenseClassInfoByID(int LicenseClassID,  ref string ClassName, 
+        ref string ClassDescription, ref byte MinimumAllowedAge, ref byte DefaultValidityLength, ref float ClassFees)
             {
                 bool isFound = false;
 
@@ -65,9 +64,8 @@ namespace DVLD_DataAccess
             }
 
 
-        public static bool GetLicenseClassInfoByClassName( string ClassName, ref int LicenseClassID,
-            ref string ClassDescription, ref byte MinimumAllowedAge,
-           ref byte DefaultValidityLength, ref float ClassFees)
+        public static bool GetLicenseClassInfoByClassName( string ClassName, ref int LicenseClassID, ref string ClassDescription, 
+            ref byte MinimumAllowedAge, ref byte DefaultValidityLength, ref float ClassFees)
         {
             bool isFound = false;
 
@@ -203,21 +201,16 @@ namespace DVLD_DataAccess
 
         }
 
-        public static bool UpdateLicenseClass(int LicenseClassID, string ClassName, 
-            string ClassDescription,
+        public static bool UpdateLicenseClass(int LicenseClassID, string ClassName, string ClassDescription,
             byte MinimumAllowedAge, byte DefaultValidityLength, float ClassFees)
         {
 
             int rowsAffected = 0;
             SqlConnection connection = new SqlConnection(clsDataAccessSettings.ConnectionString);
 
-            string query = @"Update  LicenseClasses  
-                            set ClassName = @ClassName,
-                                ClassDescription = @ClassDescription,
-                                MinimumAllowedAge = @MinimumAllowedAge,
-                                DefaultValidityLength = @DefaultValidityLength,
-                                ClassFees = @ClassFees
-                                where LicenseClassID = @LicenseClassID";
+            string query = @"Update  LicenseClasses set ClassName = @ClassName, ClassDescription = @ClassDescription,
+                           MinimumAllowedAge = @MinimumAllowedAge, DefaultValidityLength = @DefaultValidityLength,
+                           ClassFees = @ClassFees  where LicenseClassID = @LicenseClassID";
 
             SqlCommand command = new SqlCommand(query, connection);
 
@@ -227,7 +220,6 @@ namespace DVLD_DataAccess
             command.Parameters.AddWithValue("@MinimumAllowedAge", MinimumAllowedAge);
             command.Parameters.AddWithValue("@DefaultValidityLength", DefaultValidityLength);
             command.Parameters.AddWithValue("@ClassFees", ClassFees);
-
 
             try
             {

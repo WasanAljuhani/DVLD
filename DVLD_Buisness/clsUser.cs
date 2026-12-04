@@ -27,8 +27,7 @@ namespace DVLD_Buisness
             Mode = enMode.AddNew;
         }
 
-        private clsUser(int UserID, int PersonID, string Username,string Password,
-            bool IsActive)
+        private clsUser(int UserID, int PersonID, string Username,string Password, bool IsActive)
 
         {
             this.UserID = UserID; 
@@ -43,19 +42,13 @@ namespace DVLD_Buisness
 
         private bool _AddNewUser()
         {
-            //call DataAccess Layer 
-
-            this.UserID = clsUserData.AddNewUser(this.PersonID,this.UserName,
-                this.Password,this.IsActive);
+            this.UserID = clsUserData.AddNewUser(this.PersonID,this.UserName, this.Password,this.IsActive);
 
             return (this.UserID != -1);
         }
         private bool _UpdateUser()
         {
-            //call DataAccess Layer 
-
-            return clsUserData.UpdateUser(this.UserID,this.PersonID,this.UserName,
-                this.Password,this.IsActive);
+            return clsUserData.UpdateUser(this.UserID,this.PersonID,this.UserName, this.Password,this.IsActive);
         }
         public static clsUser FindByUserID(int UserID)
         {
@@ -63,11 +56,9 @@ namespace DVLD_Buisness
             string UserName = "", Password = "";
             bool IsActive = false;
 
-            bool IsFound = clsUserData.GetUserInfoByUserID
-                                ( UserID,ref PersonID, ref UserName,ref Password,ref IsActive);
+            bool IsFound = clsUserData.GetUserInfoByUserID(UserID,ref PersonID, ref UserName,ref Password,ref IsActive);
 
             if (IsFound)
-                //we return new object of that User with the right data
                 return new clsUser(UserID,PersonID,UserName,Password,IsActive);
             else
                 return null;
@@ -78,11 +69,9 @@ namespace DVLD_Buisness
             string UserName = "", Password = "";
             bool IsActive = false;
 
-            bool IsFound = clsUserData.GetUserInfoByPersonID
-                                (PersonID, ref UserID, ref UserName, ref Password, ref IsActive);
+            bool IsFound = clsUserData.GetUserInfoByPersonID(PersonID, ref UserID, ref UserName, ref Password, ref IsActive);
 
             if (IsFound)
-                //we return new object of that User with the right data
                 return new clsUser(UserID, UserID, UserName, Password, IsActive);
             else
                 return null;
@@ -91,14 +80,11 @@ namespace DVLD_Buisness
         {
             int UserID = -1;
             int PersonID=-1;
-
             bool IsActive = false;
 
-            bool IsFound = clsUserData.GetUserInfoByUsernameAndPassword
-                                (UserName , Password,ref UserID,ref PersonID, ref IsActive);
+            bool IsFound = clsUserData.GetUserInfoByUsernameAndPassword(UserName , Password,ref UserID,ref PersonID, ref IsActive);
 
             if (IsFound)
-                //we return new object of that User with the right data
                 return new clsUser(UserID, PersonID, UserName, Password, IsActive);
             else
                 return null;

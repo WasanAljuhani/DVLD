@@ -40,8 +40,6 @@ namespace DVLD_Buisness
 
         private bool _AddNewTestType()
         {
-            //call DataAccess Layer 
-
             this.ID =(clsTestType.enTestType) clsTestTypeData.AddNewTestType(this.Title,this.Description, this.Fees);
               
             return (this.Title !="");
@@ -49,8 +47,6 @@ namespace DVLD_Buisness
 
         private bool _UpdateTestType()
         {
-            //call DataAccess Layer 
-
             return clsTestTypeData.UpdateTestType((int) this.ID,this.Title,this.Description,this.Fees);
         }
 

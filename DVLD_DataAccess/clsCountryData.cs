@@ -29,27 +29,19 @@ namespace DVLD_DataAccess
 
                     if (reader.Read())
                     {
-
-                        // The record was found
                         isFound = true;
-
                         CountryName = (string)reader["CountryName"];
-
                     }
                     else
-                    {
-                        // The record was not found
                         isFound = false;
-                    }
 
                     reader.Close();
 
 
                 }
                 catch (Exception ex)
-        {
-            DVLD_DataAccess.clsEventLogger.LogError(ex);
-                    //Console.WriteLine("Error: " + ex.Message);
+                {
+                    DVLD_DataAccess.clsEventLogger.LogError(ex);
                     isFound = false;
                 }
                 finally
@@ -79,27 +71,19 @@ namespace DVLD_DataAccess
 
                 if (reader.Read())
                 {
-
-                    // The record was found
                     isFound = true;
-
                     ID = (int)reader["CountryID"];
-
                 }
                 else
-                {
-                    // The record was not found
                     isFound = false;
-                }
 
                 reader.Close();
 
 
             }
             catch (Exception ex)
-        {
-            DVLD_DataAccess.clsEventLogger.LogError(ex);
-                //Console.WriteLine("Error: " + ex.Message);
+            {
+                DVLD_DataAccess.clsEventLogger.LogError(ex);
                 isFound = false;
             }
             finally
@@ -127,10 +111,7 @@ namespace DVLD_DataAccess
                 SqlDataReader reader = command.ExecuteReader();
 
                 if (reader.HasRows)
-
-                {
                     dt.Load(reader);
-                }
 
                 reader.Close();
 
@@ -139,8 +120,7 @@ namespace DVLD_DataAccess
 
             catch (Exception ex)
             {
-                DVLD_DataAccess.clsEventLogger.LogError(ex);
-                // Console.WriteLine("Error: " + ex.Message);
+                DVLD_DataAccess.clsEventLogger.LogError(ex);             
             }
             finally
             {
