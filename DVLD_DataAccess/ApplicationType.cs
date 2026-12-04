@@ -34,27 +34,22 @@ namespace DVLD_DataAccess
 
                     if (reader.Read())
                     {
-
-                        // The record was found
                         isFound = true;
 
                         ApplicationTypeTitle = (string)reader["ApplicationTypeTitle"];
                         ApplicationFees = Convert.ToSingle( reader["ApplicationFees"]);
                      }
                     else
-                    {
-                        // The record was not found
                         isFound = false;
-                    }
+
 
                     reader.Close();
 
 
                 }
                 catch (Exception ex)
-        {
-            DVLD_DataAccess.clsEventLogger.LogError(ex);
-                    //Console.WriteLine("Error: " + ex.Message);
+                {
+                    DVLD_DataAccess.clsEventLogger.LogError(ex);
                     isFound = false;
                 }
                 finally
@@ -65,7 +60,7 @@ namespace DVLD_DataAccess
                 return isFound;
             }
 
-        public static DataTable GetAllApplicationTypes()
+            public static DataTable GetAllApplicationTypes()
             {
 
                 DataTable dt = new DataTable();
@@ -82,10 +77,7 @@ namespace DVLD_DataAccess
                     SqlDataReader reader = command.ExecuteReader();
 
                     if (reader.HasRows)
-
-                    {
                         dt.Load(reader);
-                    }
 
                     reader.Close();
 
@@ -93,9 +85,9 @@ namespace DVLD_DataAccess
                 }
 
                 catch (Exception ex)
-        {
-            DVLD_DataAccess.clsEventLogger.LogError(ex);
-                    // Console.WriteLine("Error: " + ex.Message);
+                {
+                    DVLD_DataAccess.clsEventLogger.LogError(ex);
+       
                 }
                 finally
                 {
@@ -113,9 +105,7 @@ namespace DVLD_DataAccess
             SqlConnection connection = new SqlConnection(clsDataAccessSettings.ConnectionString);
 
             string query = @"Insert Into ApplicationTypes (ApplicationTypeTitle,ApplicationFees)
-                            Values (@Title,@Fees)
-                            
-                            SELECT SCOPE_IDENTITY();";
+                            Values (@Title,@Fees)  SELECT SCOPE_IDENTITY();";
 
             SqlCommand command = new SqlCommand(query, connection);
 
@@ -135,10 +125,8 @@ namespace DVLD_DataAccess
             }
 
             catch (Exception ex)
-        {
-            DVLD_DataAccess.clsEventLogger.LogError(ex);
-                //Console.WriteLine("Error: " + ex.Message);
-
+            {
+                DVLD_DataAccess.clsEventLogger.LogError(ex);
             }
 
             finally
@@ -175,9 +163,8 @@ namespace DVLD_DataAccess
 
             }
             catch (Exception ex)
-        {
-            DVLD_DataAccess.clsEventLogger.LogError(ex);
-                //Console.WriteLine("Error: " + ex.Message);
+            {
+                DVLD_DataAccess.clsEventLogger.LogError(ex);
                 return false;
             }
 
